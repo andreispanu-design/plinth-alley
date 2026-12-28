@@ -18,9 +18,13 @@ import { WorkCarousel } from '@/components/work-carousel'
 import { FollowButton } from '@/components/follow-button'
 import { BackButton } from '@/components/back-button'
 import { PollIcon } from '@/components/icons'
+import { ViewTabs, parseView } from '@/components/view-tabs'
 import type { Album, Poll } from '@/types'
 
-type Props = { params: Promise<{ username: string }> }
+type Props = {
+  params: Promise<{ username: string }>
+  searchParams: Promise<{ view?: string }>
+}
 
 function AlbumsSection({ username, albums }: { username: string; albums: Album[] }) {
   if (albums.length === 0) return null
@@ -93,7 +97,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function ProfilePage({ params }: Props) {
+export default async function ProfilePage({ params, searchParams }: Props) {
+  const view = parseView((await searchParams).view)
   if (!supabaseConfigured()) notFound()
 
   const profile = await getProfileByUsername((await params).username)
@@ -200,9 +205,23 @@ export default async function ProfilePage({ params }: Props) {
           </CardContent>
         </Card>
       ) : (
-        <div className="flex flex-col gap-10">
-          <AlbumsSection username={profile.username} albums={albums} />
-          <PollsSection username={profile.username} polls={polls} />
+        <div className="flex flex-col gap-6">
+          {polls.length > 0 ? (
+            <ViewTabs
+              label="Portfolio"
+              tabs={[
+                { href: `/${profile.username}`, label: 'Work', count: albums.length, active: view === 'artwork' },
+                { href: `/${profile.username}?view=polls`, label: 'Polls', count: polls.length, active: view === 'polls' },
+              ]}
+            />
+          ) : null}
+          {view === 'polls' && polls.length > 0 ? (
+            <PollsSection username={profile.username} polls={polls} />
+          ) : albums.length > 0 ? (
+            <AlbumsSection username={profile.username} albums={albums} />
+          ) : (
+            <p className="py-8 text-center text-sm text-muted-foreground">No artwork on show yet.</p>
+          )}
         </div>
       )}
     </div>

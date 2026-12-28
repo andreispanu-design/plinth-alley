@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ViewTabs } from '@/components/view-tabs'
 import { redirect } from 'next/navigation'
 import { auth } from '@clerk/nextjs/server'
 import {
@@ -20,22 +21,6 @@ import type { Album, Poll } from '@/types'
 export const metadata: Metadata = { title: 'Studio — Plinth Alley' }
 
 type Props = { searchParams: Promise<{ tab?: string }> }
-
-function TabLink({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? 'page' : undefined}
-      className={`relative -mb-px inline-flex h-9 items-center border-b-2 px-1 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
-        active
-          ? 'border-primary text-foreground'
-          : 'border-transparent text-muted-foreground hover:text-foreground'
-      }`}
-    >
-      {children}
-    </Link>
-  )
-}
 
 function AlbumSection({ albums, username }: { albums: Album[]; username: string }) {
   return (
@@ -94,7 +79,8 @@ export default async function StudioPage({ searchParams }: Props) {
   const profile = await getProfileByUserId(userId)
   if (!profile) redirect('/onboarding')
 
-  const tab = (await searchParams).tab === 'following' ? 'following' : 'work'
+  const rawTab = (await searchParams).tab
+  const tab = rawTab === 'following' ? 'following' : rawTab === 'polls' ? 'polls' : 'artwork'
   const [albums, polls, following] = await Promise.all([
     getOwnAlbums(userId),
     getOwnPolls(userId),
@@ -118,20 +104,22 @@ export default async function StudioPage({ searchParams }: Props) {
         </p>
       </div>
 
-      <div className="flex gap-6 border-b border-border">
-        <TabLink href="/studio" active={tab === 'work'}>
-          Work · {total}
-        </TabLink>
-        <TabLink href="/studio?tab=following" active={tab === 'following'}>
-          Following · {following.length}
-        </TabLink>
-      </div>
+      <ViewTabs
+        label="Studio"
+        tabs={[
+          { href: '/studio', label: 'Work', count: albums.length, active: tab === 'artwork' },
+          { href: '/studio?tab=polls', label: 'Polls', count: polls.length, active: tab === 'polls' },
+          { href: '/studio?tab=following', label: 'Following', count: following.length, active: tab === 'following' },
+        ]}
+      />
 
-      {tab === 'work' ? (
+      {tab === 'artwork' || tab === 'polls' ? (
         <div className="flex flex-col gap-10">
           {total === 0 ? (
             <p className="max-w-prose text-sm text-muted-foreground">
-              Nothing here yet — use the tiles below to upload your work or start a poll.
+              {tab === 'polls'
+                ? 'No polls yet — use the tile below to ask the community between two or more pieces.'
+                : 'Nothing here yet — use the tile below to upload your work.'}
             </p>
           ) : (
             <dl className="flex flex-wrap items-baseline gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
@@ -145,8 +133,11 @@ export default async function StudioPage({ searchParams }: Props) {
               </div>
             </dl>
           )}
-          <AlbumSection albums={albums} username={profile.username} />
-          <PollSection polls={polls} username={profile.username} />
+          {tab === 'artwork' ? (
+            <AlbumSection albums={albums} username={profile.username} />
+          ) : (
+            <PollSection polls={polls} username={profile.username} />
+          )}
         </div>
       ) : following.length === 0 ? (
         <Card>

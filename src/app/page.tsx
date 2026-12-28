@@ -6,10 +6,18 @@ import { PollFeedCard } from '@/components/poll-feed-card'
 import { HomeHero } from '@/components/home-hero'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { ViewTabs, parseView } from '@/components/view-tabs'
 
-export default async function HomePage() {
+type Props = { searchParams: Promise<{ view?: string }> }
+
+export default async function HomePage({ searchParams }: Props) {
+  const view = parseView((await searchParams).view)
   const { userId } = await auth()
-  const items = supabaseConfigured() ? await getFeed(userId) : []
+  const allItems = supabaseConfigured() ? await getFeed(userId) : []
+  const albumCount = allItems.filter((it) => it.kind === 'album').length
+  const pollCount = allItems.length - albumCount
+  // Artwork leads; polls live behind their own tab.
+  const items = allItems.filter((it) => (view === 'polls' ? it.kind === 'poll' : it.kind === 'album'))
   const ownerIds = items.map((it) => (it.kind === 'album' ? it.album.ownerId : it.poll.ownerId))
   const followed = await getFollowedIds(userId, [...new Set(ownerIds)])
 
@@ -27,6 +35,14 @@ export default async function HomePage() {
           ) : null}
         </div>
 
+        <ViewTabs
+          label="Feed"
+          tabs={[
+            { href: '/#feed', label: 'Work', count: albumCount, active: view === 'artwork' },
+            { href: '/?view=polls#feed', label: 'Polls', count: pollCount, active: view === 'polls' },
+          ]}
+        />
+
         {!supabaseConfigured() ? (
           <Card>
             <CardContent className="pt-5 text-sm text-muted-foreground">
@@ -37,10 +53,16 @@ export default async function HomePage() {
         ) : items.length === 0 ? (
           <Card>
             <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
-              <p className="text-[#3A352F]">Nothing on the plinth yet. Be the first to show your work.</p>
+              <p className="text-[#3A352F]">
+                {view === 'polls'
+                  ? 'No open questions yet. Start a poll when you can’t decide between pieces.'
+                  : 'Nothing on the plinth yet. Be the first to show your work.'}
+              </p>
               {userId ? (
                 <Button asChild>
-                  <Link href="/upload/album">Upload your work</Link>
+                  <Link href={view === 'polls' ? '/upload/poll' : '/upload/album'}>
+                    {view === 'polls' ? 'Start a poll' : 'Upload your work'}
+                  </Link>
                 </Button>
               ) : (
                 <p className="text-sm text-muted-foreground">Sign up to post the first piece.</p>
