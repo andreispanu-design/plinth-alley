@@ -10,3 +10,4 @@ out
 
 # local deploy helper (not committed)
 push-env.sh
+.env*
