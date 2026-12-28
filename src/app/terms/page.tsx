@@ -3,9 +3,9 @@ import { BackButton } from '@/components/back-button'
 
 export const metadata: Metadata = { title: 'Terms of Service — Plinth Alley' }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-2">
+    <section id={id} className="flex scroll-mt-24 flex-col gap-2">
       <h2 className="text-lg font-semibold tracking-tight text-foreground">{title}</h2>
       <div className="flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground">{children}</div>
     </section>
@@ -56,7 +56,30 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section title="3. Be nice">
+      <Section title="3. No scraping, no AI training" id="no-ai">
+        <p>
+          Artists’ work on Plinth Alley is not training data. You may not scrape, crawl, bulk-download
+          or otherwise collect content from Plinth Alley by automated means, and you may not use any
+          of it — images, titles, descriptions or profiles — to train, fine-tune or evaluate
+          machine-learning or AI models, or to build datasets for that purpose, without the
+          artist’s express written permission. Ordinary search-engine indexing is fine.
+        </p>
+        <p>
+          Plinth Alley doesn’t sell or license anyone’s work for AI training, and doesn’t use it to
+          train AI itself. On behalf of the artists who post here, and for its own content, Plinth
+          Alley expressly reserves the rights to text and data mining under Article 4(3) of EU
+          Directive 2019/790. That reservation is also stated in machine-readable form: in our
+          robots.txt, in the TDMRep <code>tdm-reservation</code> signal (headers, page tags and{' '}
+          <code>/.well-known/tdmrep.json</code>), and in <code>noai</code> / <code>noimageai</code> tags.
+        </p>
+        <p>
+          We show resized copies of uploads and take technical steps against scrapers, but nothing
+          shown publicly online can be made impossible to copy. If you want extra protection, you
+          can run your images through tools like Glaze or Nightshade before uploading.
+        </p>
+      </Section>
+
+      <Section title="4. Be nice">
         <p>
           Plinth Alley is small and built around sharing work and opinions on it — keep
           feedback constructive. No harassment, hate speech, threats, impersonation, or targeted
@@ -66,7 +89,7 @@ export default function TermsPage() {
         <p>No spam, no scraping, no automated or bot accounts, no trying to manipulate votes.</p>
       </Section>
 
-      <Section title="4. Your content is your responsibility">
+      <Section title="5. Your content is your responsibility">
         <p>
           Plinth Alley is a hosting platform — we don’t review every upload before it goes live, we
           don’t write it, and we don’t endorse it. Whatever a user posts is that user’s
@@ -81,7 +104,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section title="5. Copyright complaints and repeat infringers">
+      <Section title="6. Copyright complaints and repeat infringers">
         <p>
           If you believe something on Plinth Alley infringes your copyright or otherwise shouldn’t be
           here, email{' '}
@@ -99,7 +122,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section title="6. No warranty">
+      <Section title="7. No warranty">
         <p>
           Plinth Alley is provided “as is” and “as available,” with no warranty of any kind — no
           promise it’ll be uninterrupted, error-free, or secure. Content posted by other users is
@@ -108,7 +131,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section title="7. Limitation of liability">
+      <Section title="8. Limitation of liability">
         <p>
           To the fullest extent the law allows, Plinth Alley and its operators aren’t liable for
           indirect, incidental, special, or consequential damages arising from your use of the
@@ -117,7 +140,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section title="8. Governing law">
+      <Section title="9. Governing law">
         <p>
           These terms are governed by the laws of the operator’s home jurisdiction, without regard
           to conflict-of-law rules. If a provision here turns out to be unenforceable, the rest of
@@ -125,7 +148,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section title="9. Changes to these terms">
+      <Section title="10. Changes to these terms">
         <p>
           We may update these terms as the site evolves. Meaningful changes will update the date at
           the top of this page; continuing to use Plinth Alley after a change means you accept the new
@@ -133,7 +156,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section title="10. Contact">
+      <Section title="11. Contact">
         <p>
           Questions about these terms:{' '}
           <a href="mailto:hello@carvature.app" className="text-primary underline-offset-2 hover:underline">

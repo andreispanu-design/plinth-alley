@@ -1,7 +1,8 @@
+import { SITE_URL } from '@/lib/site'
 import type { MetadataRoute } from 'next'
 import { getSitemapData } from '@/lib/supabase/queries'
 
-const BASE_URL = 'https://carvature.app'
+const BASE_URL = SITE_URL
 
 // New albums/polls/profiles appear continuously; regenerate hourly rather
 // than only on the next deploy.

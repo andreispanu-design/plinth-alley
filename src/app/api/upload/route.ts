@@ -54,7 +54,15 @@ export async function POST(req: NextRequest) {
   try {
     const uploadResult = await new Promise<{ secure_url: string }>((resolve, reject) => {
       cloudinary.uploader
-        .upload_stream({ folder: 'plinth-alley/works' }, (error, result) => {
+        .upload_stream(
+          {
+            folder: 'plinth-alley/works',
+            // Store a capped copy, not the full-resolution original: scraped
+            // copies are worth less, and the transformation drops embedded
+            // metadata (camera, GPS). Colour profile is kept.
+            transformation: [{ width: 2400, height: 2400, crop: 'limit' }],
+          },
+          (error, result) => {
           if (error || !result) return reject(error)
           resolve(result as { secure_url: string })
         })

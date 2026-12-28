@@ -59,6 +59,15 @@ export default async function NewAlbumPage({ searchParams }: Props) {
         </>
       )}
       <AlbumForm />
+      <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">
+        We store a resized copy (up to 2400px), strip hidden photo data such as location, and tell AI
+        crawlers your work is off limits. For extra protection, you can run images through{' '}
+        <a href="https://glaze.cs.uchicago.edu/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">Glaze</a>{' '}
+        or{' '}
+        <a href="https://nightshade.cs.uchicago.edu/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">Nightshade</a>{' '}
+        before uploading.{' '}
+        <Link href="/terms#no-ai" className="underline underline-offset-2 hover:text-foreground">How we protect your art</Link>
+      </p>
     </div>
   )
 }

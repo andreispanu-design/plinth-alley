@@ -26,6 +26,13 @@ export const metadata: Metadata = {
   title: 'Plinth Alley — Where emerging artists get seen',
   description:
     'Share your art, build a portfolio, and let the community weigh in on the pieces you can’t decide between.',
+  // Indexable by search engines, but marked "not for AI training" (noai tags +
+  // TDMRep, the EU machine-readable text-and-data-mining opt-out).
+  robots: 'index, follow, noai, noimageai',
+  other: {
+    'tdm-reservation': '1',
+    'tdm-policy': 'https://plinthalley.com/terms#no-ai',
+  },
 }
 
 export const viewport: Viewport = {
