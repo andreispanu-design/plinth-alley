@@ -1,0 +1,214 @@
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { auth } from '@clerk/nextjs/server'
+import {
+  getFollowStats,
+  getProfileByUsername,
+  getShowcaseAlbums,
+  getShowcasePolls,
+  isFollowing,
+  supabaseConfigured,
+} from '@/lib/supabase/queries'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Card, CardContent } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { WorkCarousel } from '@/components/work-carousel'
+import { FollowButton } from '@/components/follow-button'
+import { BackButton } from '@/components/back-button'
+import { FlagIcon } from '@/components/icons'
+import type { Album, Poll } from '@/types'
+
+type Props = { params: Promise<{ username: string }> }
+
+function AlbumsSection({ username, albums }: { username: string; albums: Album[] }) {
+  if (albums.length === 0) return null
+  return (
+    <section className="flex flex-col gap-4">
+      <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+        Albums · {albums.length}
+      </h2>
+      <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {albums.map((album) => (
+          <article key={album.id} className="flex flex-col gap-2.5">
+            <WorkCarousel images={album.images} alt={album.title} />
+            <Link
+              href={`/${username}/albums/${album.id}`}
+              className="truncate px-0.5 font-display text-sm font-semibold hover:underline"
+            >
+              {album.title}
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function PollsSection({ username, polls }: { username: string; polls: Poll[] }) {
+  if (polls.length === 0) return null
+  return (
+    <section className="flex flex-col gap-4">
+      <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+        Polls · {polls.length}
+      </h2>
+      <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {polls.map((poll) => {
+          const cover = poll.options[0]?.imageUrl
+          return (
+            <article key={poll.id} className="flex flex-col gap-2.5">
+              <Link
+                href={`/${username}/polls/${poll.id}`}
+                className="relative block aspect-video w-full overflow-hidden rounded-lg border border-border bg-muted"
+              >
+                {cover ? (
+                  <Image src={cover} alt={poll.question} fill className="object-cover" sizes="360px" />
+                ) : null}
+                <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-background/80 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-primary backdrop-blur">
+                  <FlagIcon className="text-[11px]" />
+                  {poll.isClosed ? 'Closed' : 'Open'}
+                </span>
+              </Link>
+              <Link
+                href={`/${username}/polls/${poll.id}`}
+                className="truncate px-0.5 font-display text-sm font-semibold hover:underline"
+              >
+                {poll.question}
+              </Link>
+            </article>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const profile = supabaseConfigured() ? await getProfileByUsername((await params).username) : null
+  if (!profile) return { title: 'Not found — Plinth Alley' }
+  return {
+    title: `@${profile.username} — Plinth Alley`,
+    description: profile.bio ?? `Concept renders by @${profile.username}`,
+  }
+}
+
+export default async function ProfilePage({ params }: Props) {
+  if (!supabaseConfigured()) notFound()
+
+  const profile = await getProfileByUsername((await params).username)
+  if (!profile) notFound()
+
+  const { userId } = await auth()
+  const isOwnProfile = userId === profile.id
+  if (profile.suspended && !isOwnProfile) notFound()
+
+  const [albums, polls, stats, viewerFollows] = await Promise.all([
+    getShowcaseAlbums(profile.id),
+    getShowcasePolls(profile.id),
+    getFollowStats(profile.id),
+    userId && !isOwnProfile ? isFollowing(userId, profile.id) : Promise.resolve(false),
+  ])
+  const joined = new Date(profile.createdAt).getFullYear()
+  const total = albums.length + polls.length
+
+  return (
+    <div className="mx-auto flex max-w-screen-xl flex-col gap-6">
+      <BackButton fallback="/" label="Back" />
+      <header className="relative overflow-hidden rounded-xl border border-border bg-gradient-to-b from-muted/40 to-card p-6 sm:p-8">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-primary/10 blur-3xl"
+        />
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
+          <Avatar className="h-20 w-20 shrink-0 shadow-glow-sm ring-2 ring-primary/40 ring-offset-4 ring-offset-card">
+            <AvatarImage src={profile.avatarUrl ?? undefined} alt={profile.username} />
+            <AvatarFallback className="text-xl">
+              {profile.username.slice(0, 2).toUpperCase()}
+            </AvatarFallback>
+          </Avatar>
+
+          <div className="flex-1">
+            <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              Portfolio
+            </p>
+            <h1 className="text-3xl sm:text-4xl">
+              <span className="font-sans font-normal text-[0.72em] text-primary text-glow">@</span>
+              {profile.username}
+            </h1>
+            {profile.bio ? (
+              <p className="mt-1.5 max-w-prose text-sm text-muted-foreground">{profile.bio}</p>
+            ) : null}
+            <dl className="mt-3.5 flex flex-wrap items-baseline gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              <div className="flex items-baseline gap-1.5">
+                <dt className="sr-only">Showcase pieces</dt>
+                <dd className="text-base text-foreground">{total}</dd>
+                <span>showcase</span>
+              </div>
+              <div className="flex items-baseline gap-1.5">
+                <dt className="sr-only">Followers</dt>
+                <dd className="text-base text-foreground">{stats.followers}</dd>
+                <span>{stats.followers === 1 ? 'follower' : 'followers'}</span>
+              </div>
+              <div className="flex items-baseline gap-1.5">
+                <dt className="sr-only">Following</dt>
+                <dd className="text-base text-foreground">{stats.following}</dd>
+                <span>following</span>
+              </div>
+              <div className="flex items-baseline gap-1.5">
+                <dt className="sr-only">Member since</dt>
+                <dd>since {joined}</dd>
+              </div>
+            </dl>
+          </div>
+
+          {isOwnProfile ? (
+            <Button asChild variant="outline" size="sm" className="shrink-0 self-start sm:self-center">
+              <Link href="/studio">Manage in Studio</Link>
+            </Button>
+          ) : (
+            <div className="shrink-0 self-start sm:self-center">
+              <FollowButton
+                username={profile.username}
+                initialFollowing={viewerFollows}
+                canFollow={Boolean(userId)}
+              />
+            </div>
+          )}
+        </div>
+      </header>
+
+      {isOwnProfile && profile.suspended ? (
+        <Card className="border-led/40">
+          <CardContent className="py-4 text-sm text-led">
+            Your account is suspended. Your portfolio is hidden from everyone else until this is
+            resolved.
+          </CardContent>
+        </Card>
+      ) : isOwnProfile ? (
+        <p className="-mt-2 text-xs text-muted-foreground">
+          This is your public portfolio. Only pieces you send here from the{' '}
+          <Link href="/studio" className="text-primary underline-offset-2 hover:underline">
+            Studio
+          </Link>{' '}
+          are visible — everything else stays private.
+        </p>
+      ) : null}
+
+      {total === 0 ? (
+        <Card>
+          <CardContent className="py-12 text-center text-sm text-muted-foreground">
+            {isOwnProfile
+              ? 'Your portfolio is empty. Publish something from your Studio to see it here.'
+              : `@${profile.username} hasn’t put anything in their portfolio yet.`}
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="flex flex-col gap-10">
+          <AlbumsSection username={profile.username} albums={albums} />
+          <PollsSection username={profile.username} polls={polls} />
+        </div>
+      )}
+    </div>
+  )
+}
