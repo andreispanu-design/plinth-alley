@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { ImageLightbox } from '@/components/image-lightbox'
-import { KeyIcon } from '@/components/icons'
+import { LockIcon } from '@/components/icons'
 import type { Author } from '@/types'
 
 /** Spotify-style album header — a large, pronounced cover with the title beside it. */
@@ -45,7 +45,7 @@ export function AlbumHero({
 
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-          Album{imagesCount > 1 ? ` · ${imagesCount} renders` : ''}
+          Album{imagesCount > 1 ? ` · ${imagesCount} images` : ''}
         </span>
         <h1 className="text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl">
           {title}
@@ -66,7 +66,7 @@ export function AlbumHero({
           </span>
           {isPrivate ? (
             <span className="flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
-              <KeyIcon className="text-[13px]" />
+              <LockIcon className="text-[13px]" />
               Private preview
             </span>
           ) : null}

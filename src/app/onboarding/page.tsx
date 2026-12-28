@@ -22,7 +22,7 @@ export default async function OnboardingPage() {
         <CardHeader>
           <h1 className="text-xl font-semibold tracking-tight">Pick your username</h1>
           <p className="text-sm text-muted-foreground">
-            One last step before you can post concepts and vote.
+            One last step before you can post your work and vote.
           </p>
         </CardHeader>
         <CardContent>

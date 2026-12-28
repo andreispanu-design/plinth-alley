@@ -12,8 +12,10 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ['var(--font-body)', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
-        display: ['var(--font-display)', 'Bahnschrift', 'DIN Alternate', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        display: ['var(--font-display)', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        // The small uppercase labels that used a mono face now share the body
+        // face (DM Sans), as in the branding canvas.
+        mono: ['var(--font-body)', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
       },
       colors: {
         border: 'oklch(var(--border) / <alpha-value>)',
@@ -45,10 +47,12 @@ const config: Config = {
         md: 'calc(var(--radius) - 4px)',
         sm: 'calc(var(--radius) - 7px)',
       },
+      // The neon glows of the old theme, flattened: a faint lift for primary
+      // elements, nothing for the danger red.
       boxShadow: {
-        glow: '0 0 22px -6px oklch(var(--primary) / 0.55)',
-        'glow-sm': '0 0 14px -4px oklch(var(--primary) / 0.5)',
-        led: '0 0 8px 0 oklch(var(--led) / 0.9), 0 0 20px 2px oklch(var(--led) / 0.45)',
+        glow: '0 1px 2px oklch(var(--foreground) / 0.08)',
+        'glow-sm': '0 1px 2px oklch(var(--foreground) / 0.06)',
+        led: 'none',
       },
     },
   },

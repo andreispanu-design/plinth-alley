@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { HazardIcon } from '@/components/icons'
+import { AlertIcon } from '@/components/icons'
 
 type Tone = 'default' | 'success' | 'error'
 type ToastAction = { label: string; onClick: () => void }
@@ -80,7 +80,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 const TONE: Record<Tone, { bar: string; icon: string }> = {
   default: { bar: 'bg-primary shadow-glow-sm', icon: 'text-primary' },
   success: { bar: 'bg-primary shadow-glow-sm', icon: 'text-primary' },
-  error: { bar: 'bg-led shadow-led', icon: 'text-led' },
+  error: { bar: 'bg-led', icon: 'text-led' },
 }
 
 function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }) {
@@ -93,7 +93,7 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
     >
       <span aria-hidden className={`h-7 w-1 shrink-0 rounded-full ${s.bar}`} />
       <span aria-hidden className={`shrink-0 text-[17px] ${s.icon}`}>
-        {toast.icon ?? (tone === 'error' ? <HazardIcon /> : <CheckIcon />)}
+        {toast.icon ?? (tone === 'error' ? <AlertIcon /> : <CheckIcon />)}
       </span>
       <p className="min-w-0 flex-1 leading-snug">{toast.message}</p>
       {toast.action ? (

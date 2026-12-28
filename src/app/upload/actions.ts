@@ -49,7 +49,7 @@ export async function createAlbum(_prev: UploadState, formData: FormData): Promi
     return { error: 'Description must be 600 characters or fewer.' }
   }
   if (!images) {
-    return { error: `Add between 1 and ${MAX_ALBUM_IMAGES} renders.` }
+    return { error: `Add between 1 and ${MAX_ALBUM_IMAGES} images.` }
   }
 
   const db = supabaseServer()
@@ -65,7 +65,7 @@ export async function createAlbum(_prev: UploadState, formData: FormData): Promi
     .insert(images.map((image_url, position) => ({ album_id: album.id, image_url, position })))
   if (imagesError) {
     await db.from('albums').delete().eq('id', album.id)
-    return { error: 'Could not save your renders. Try again.' }
+    return { error: 'Could not save your images. Try again.' }
   }
 
   revalidatePath('/')
@@ -75,7 +75,7 @@ export async function createAlbum(_prev: UploadState, formData: FormData): Promi
 }
 
 // ---------------------------------------------------------------------------
-// poll — 2–4 renders, community votes a direction
+// poll — 2–4 pieces, community votes a direction
 // ---------------------------------------------------------------------------
 
 type OptionInput = { label: string; imageUrl: string }
@@ -114,7 +114,7 @@ export async function createPoll(_prev: UploadState, formData: FormData): Promis
       return { error: 'Every option needs a short label (1–60 characters).' }
     }
     if (typeof o.imageUrl !== 'string' || !CLOUDINARY_URL_RE.test(o.imageUrl)) {
-      return { error: 'Every option needs an uploaded render.' }
+      return { error: 'Every option needs an uploaded image.' }
     }
   }
 

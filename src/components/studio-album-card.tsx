@@ -78,7 +78,7 @@ export function StudioAlbumCard({ album, username }: { album: Album; username: s
           <DeleteAlbumButton albumId={album.id} />
         </div>
 
-        {error ? <p className="text-xs text-red-400">{error}</p> : null}
+        {error ? <p className="text-xs text-led">{error}</p> : null}
       </div>
     </article>
   )

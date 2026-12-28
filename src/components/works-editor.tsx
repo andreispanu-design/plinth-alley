@@ -68,19 +68,19 @@ function AddWorksTile({ onAdd, disabled }: { onAdd: (url: string) => void; disab
           </svg>
         </span>
         <span className="font-display text-xs font-semibold uppercase tracking-[0.04em]">
-          {uploading ? 'Uploading…' : 'Add renders'}
+          {uploading ? 'Uploading…' : 'Add images'}
         </span>
         <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
           PNG, JPG or WEBP · 5MB
         </span>
       </button>
-      {error ? <p className="text-xs text-red-400">{error}</p> : null}
+      {error ? <p className="text-xs text-led">{error}</p> : null}
     </div>
   )
 }
 
 /**
- * Add, reorder and remove renders — a thumbnail grid with a cover badge on
+ * Add, reorder and remove images — a thumbnail grid with a cover badge on
  * the first image, move arrows, a remove link, and an "+" add tile among the
  * thumbnails. Used both when creating an album and editing one afterward.
  */
@@ -109,7 +109,7 @@ export function WorksEditor({
       {images.map((url, i) => (
         <div key={`${i}-${url}`} className="relative overflow-hidden rounded-md border border-border">
           <div className="relative aspect-video w-full bg-muted">
-            <Image src={url} alt={`Render ${i + 1}`} fill className="object-cover" sizes="240px" unoptimized />
+            <Image src={url} alt={`Image ${i + 1}`} fill className="object-cover" sizes="240px" unoptimized />
           </div>
           {i === 0 ? (
             <span className="absolute left-1.5 top-1.5 rounded-full bg-primary px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wide text-primary-foreground">
@@ -144,7 +144,7 @@ export function WorksEditor({
               disabled={disabled}
               onClick={() => (onRemove ? onRemove(i) : onChange(images.filter((_, idx) => idx !== i)))}
               aria-label="Remove"
-              className="flex h-6 w-6 items-center justify-center rounded-full bg-background/80 text-red-400 backdrop-blur transition-colors hover:bg-background disabled:pointer-events-none disabled:opacity-30"
+              className="flex h-6 w-6 items-center justify-center rounded-full bg-background/80 text-led backdrop-blur transition-colors hover:bg-background disabled:pointer-events-none disabled:opacity-30"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden>
                 <path d="M6 6l12 12M18 6L6 18" />

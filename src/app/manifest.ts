@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Plinth Alley — Car Concept & Voting Platform',
+    name: 'Plinth Alley — Where emerging artists get seen',
     short_name: 'Plinth Alley',
-    description: 'Build a portfolio of your car concept renders, then put the tough calls to a vote.',
+    description: 'Upload your work, build a portfolio, and let the community weigh in on the pieces you can’t decide between.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0b0f1a',

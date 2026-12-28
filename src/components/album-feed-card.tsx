@@ -21,36 +21,33 @@ export function AlbumFeedCard({
   const canFollow = Boolean(viewerId)
 
   return (
-    <article className="flex flex-col gap-3.5">
-      <div className="flex items-center gap-2.5 px-0.5">
-        <Link href={`/${username}`} className="shrink-0">
-          <Avatar className="h-8 w-8">
-            <AvatarImage src={avatarUrl ?? undefined} alt={username} />
-            <AvatarFallback className="text-[10px]">{username.slice(0, 2).toUpperCase()}</AvatarFallback>
-          </Avatar>
-        </Link>
-        <div className="min-w-0 flex-1">
+    <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
+      <div className="p-3 pb-0">
+        <WorkCarousel images={album.images} alt={album.title} />
+      </div>
+
+      <div className="flex flex-col gap-3 px-4 pb-4 pt-3.5">
+        <div className="min-w-0">
           <Link
             href={`/${username}/albums/${album.id}`}
-            className="block truncate font-display text-base font-semibold hover:underline"
+            className="block truncate font-display text-lg font-extrabold tracking-[-0.02em] hover:underline"
           >
             {album.title}
           </Link>
-          <div className="flex items-center gap-1.5">
-            <Link href={`/${username}`} className="truncate text-xs text-muted-foreground hover:underline">
-              <span className="text-primary">@</span>
-              {username}
+          <div className="mt-1 flex items-center gap-2">
+            <Link href={`/${username}`} className="flex min-w-0 items-center gap-2 text-sm text-[#3A352F] hover:underline">
+              <Avatar className="h-6 w-6 shrink-0">
+                <AvatarImage src={avatarUrl ?? undefined} alt="" />
+                <AvatarFallback className="text-[9px]">{username.slice(0, 2).toUpperCase()}</AvatarFallback>
+              </Avatar>
+              <span className="truncate">@{username}</span>
             </Link>
             {showFollow ? (
               <FollowButton username={username} initialFollowing={viewerFollows} canFollow={canFollow} variant="icon" />
             ) : null}
           </div>
         </div>
-      </div>
 
-      <WorkCarousel images={album.images} alt={album.title} />
-
-      <div className="px-0.5">
         <ReactionBar target={{ kind: 'album', id: album.id }} summary={album.reactions} canReact={canReact} />
       </div>
     </article>

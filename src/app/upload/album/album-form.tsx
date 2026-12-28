@@ -31,7 +31,7 @@ export function AlbumForm() {
     <form action={formAction} className="flex flex-col gap-6">
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
         <div className="flex flex-col gap-2">
-          <span className="text-sm font-medium">Renders</span>
+          <span className="text-sm font-medium">Images</span>
           <p className="text-xs text-muted-foreground">
             Add as many angles as you like — one is fine too. The first is the cover, reorder with
             the arrows.
@@ -45,7 +45,7 @@ export function AlbumForm() {
           <div className="flex flex-col gap-1.5">
             <label htmlFor="title" className="text-sm font-medium">Title</label>
             <input id="title" name="title" required minLength={3} maxLength={120}
-              placeholder="e.g. Golf Mk9 — sharp fascia study" className={inputClass} />
+              placeholder="e.g. Harbour at dusk — oil study" className={inputClass} />
           </div>
 
           <div className="flex flex-col gap-1.5">

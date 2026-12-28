@@ -15,7 +15,7 @@ import { BackButton } from '@/components/back-button'
 import { ShareButton } from '@/components/share-button'
 import { PollOwnerControls } from '@/components/poll-owner-controls'
 import { MoreFromAuthor } from '@/components/more-from-author'
-import { KeyIcon } from '@/components/icons'
+import { LockIcon } from '@/components/icons'
 
 type Props = { params: Promise<{ username: string; pollId: string }> }
 
@@ -67,7 +67,7 @@ export default async function PollPage({ params }: Props) {
           <h1 className="text-3xl">{poll.question}</h1>
           {isOwner && poll.visibility !== 'showcase' ? (
             <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
-              <KeyIcon className="text-[13px]" />
+              <LockIcon className="text-[13px]" />
               Private preview
             </span>
           ) : null}

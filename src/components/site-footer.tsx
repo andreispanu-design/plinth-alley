@@ -1,29 +1,55 @@
-import Link from 'next/link'
+'use client'
 
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { SignUpButton, useAuth } from '@clerk/nextjs'
+import { Button } from '@/components/ui/button'
+import { PlinthLogo } from '@/components/plinth-logo'
+
+/**
+ * Charcoal footer from the branding canvas. On the homepage it opens with the
+ * "Your work deserves a plinth." call to action and sits flush under the page.
+ */
 export function SiteFooter() {
+  const isHome = usePathname() === '/'
+  const { isSignedIn } = useAuth()
+
   return (
-    <footer className="relative mt-20 border-t border-border">
-      <span
-        aria-hidden
-        className="absolute inset-x-0 -top-px mx-auto h-[2px] max-w-3xl rounded-full bg-gradient-to-r from-transparent via-led to-transparent shadow-led"
-      />
-      <div className="container flex flex-col gap-6 py-10 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <p className="font-display text-sm font-bold uppercase tracking-[0.08em]">
-            <span className="text-primary text-glow">Car</span>vature
-          </p>
-          <p className="mt-1.5 max-w-xs text-xs text-muted-foreground">
-            Car concept design — build a portfolio, put the tough calls to a vote.
-          </p>
+    <footer className={`bg-foreground text-background ${isHome ? '' : 'mt-20'}`}>
+      {isHome ? (
+        <div className="container flex max-w-[1152px] flex-wrap items-center justify-between gap-6 pb-10 pt-[72px]">
+          <h2 className="max-w-[520px] text-[2.25rem] leading-tight tracking-[-0.02em]">
+            Your work deserves a plinth.
+          </h2>
+          {isSignedIn ? (
+            <Button asChild size="lg">
+              <Link href="/upload/album">Upload your work</Link>
+            </Button>
+          ) : (
+            <SignUpButton mode="modal">
+              <Button size="lg">Upload your work</Button>
+            </SignUpButton>
+          )}
         </div>
-        <nav className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-          <Link href="/" className="transition-colors hover:text-foreground">
+      ) : null}
+
+      <div
+        className={`container flex max-w-[1152px] flex-col gap-4 pb-10 text-sm text-[#C9C1B3] sm:flex-row sm:items-center sm:justify-between ${
+          isHome ? '' : 'pt-10'
+        }`}
+      >
+        <span className="flex items-center gap-2.5">
+          <PlinthLogo tone="dark" className="h-6 w-6" />
+          <span>plinth alley</span>
+        </span>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link href="/" className="transition-colors hover:text-background">
             Feed
           </Link>
-          <Link href="/studio" className="transition-colors hover:text-foreground">
+          <Link href="/studio" className="transition-colors hover:text-background">
             Studio
           </Link>
-          <Link href="/terms" className="transition-colors hover:text-foreground">
+          <Link href="/terms" className="transition-colors hover:text-background">
             Terms
           </Link>
         </nav>

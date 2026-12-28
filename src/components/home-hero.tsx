@@ -1,50 +1,37 @@
 import Link from 'next/link'
+import { SignUpButton } from '@clerk/nextjs'
 import { Button } from '@/components/ui/button'
 import { PlinthLogo } from '@/components/plinth-logo'
 
-/**
- * Homepage intro — a dramatic neon car outline dissolving into black,
- * with the pitch, so the feed doesn't just start cold.
- */
-export function HomeHero() {
+/** Homepage intro, as on the branding canvas: headline + pitch, the mark on the right. */
+export function HomeHero({ signedIn }: { signedIn: boolean }) {
   return (
-    <section className="relative isolate overflow-hidden rounded-2xl border border-border">
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-card via-background to-black"
-      />
-      <div
-        aria-hidden
-        className="absolute -right-24 top-1/2 -z-10 h-[130%] w-2/3 -translate-y-1/2 rounded-full bg-primary/10 blur-3xl"
-      />
-
-      <PlinthLogo className="pointer-events-none absolute -bottom-6 right-6 -z-10 w-[60%] max-w-[360px] text-foreground opacity-20 sm:w-[40%] sm:opacity-60" />
-
-      <div className="relative flex flex-col gap-4 p-6 sm:gap-5 sm:p-12 md:max-w-[62%] md:py-16">
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary sm:text-[11px] sm:tracking-[0.22em]">
-          Car concept &amp; portfolio
-        </span>
-        <h1 className="text-[1.75rem] leading-[1.1] sm:text-5xl sm:leading-[1.05]">
-          Build the studio.
-          <br />
-          Put the tough calls to a vote.
+    <section className="flex flex-wrap items-center gap-12 pb-6 pt-8 sm:pt-12 md:pb-10 md:pt-16">
+      <div className="min-w-0 flex-[1_1_440px]">
+        <h1 className="text-[2.5rem] leading-[1.04] tracking-[-0.04em] sm:text-[3.5rem] lg:text-[4rem]">
+          Where emerging artists get seen.
         </h1>
-        <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-          Plinth Alley is a home for car concept design — publish renders to a portfolio that’s
-          yours, and when you’re torn between directions, open a poll and let the crowd help you
-          choose. No pile-on comments, no downvotes, just the community weighing in.
+        <p className="mb-8 mt-6 max-w-[520px] text-lg leading-[1.55] text-[#3A352F] sm:text-xl">
+          Upload your work, build a portfolio, and let the community weigh in when you can’t decide
+          between pieces.
         </p>
-        <div className="flex flex-wrap items-center gap-4 pt-1">
-          <Button asChild size="lg">
-            <Link href="/studio">Go to Studio</Link>
+        <div className="flex flex-wrap items-center gap-3">
+          {signedIn ? (
+            <Button asChild size="lg">
+              <Link href="/upload/album">Upload your work</Link>
+            </Button>
+          ) : (
+            <SignUpButton mode="modal">
+              <Button size="lg">Upload your work</Button>
+            </SignUpButton>
+          )}
+          <Button asChild size="lg" variant="outline">
+            <Link href="#feed">Browse the work</Link>
           </Button>
-          <Link
-            href="#feed"
-            className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
-          >
-            See what’s live ↓
-          </Link>
         </div>
+      </div>
+      <div className="hidden flex-[1_1_300px] justify-center sm:flex">
+        <PlinthLogo className="h-64 w-64 lg:h-80 lg:w-80" />
       </div>
     </section>
   )

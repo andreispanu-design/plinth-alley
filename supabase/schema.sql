@@ -45,7 +45,7 @@ create table if not exists profiles (
 -- column the first time this file runs after `suspended` was introduced.
 alter table profiles add column if not exists suspended boolean not null default false;
 
--- The only "design" content type. Holds its images directly — a single
+-- The only "artwork" content type. Holds its images directly — a single
 -- drawing is just a one-image album. Never contains a poll.
 create table if not exists albums (
   id uuid primary key default uuid_generate_v4(),

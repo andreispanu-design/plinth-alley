@@ -1,12 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { TellTale } from '@/components/ui/tell-tale'
+import { IconButton } from '@/components/ui/icon-button'
 import { useToast } from '@/components/ui/toast'
 import { ShareIcon } from '@/components/icons'
 
 /**
- * Share a design. Native share sheet where available (phones), otherwise
+ * Share a piece of work. Native share sheet where available (phones), otherwise
  * copy the link and confirm with a toast. `path` is app-relative
  * (e.g. `/andrei/abc-123`); the absolute URL is built from the current origin.
  */
@@ -49,15 +49,15 @@ export function ShareButton({
   }
 
   return (
-    <TellTale
+    <IconButton
       tone="neutral"
       size={size}
       onClick={onClick}
       disabled={busy}
-      aria-label="Share this design"
+      aria-label="Share this artwork"
       title="Share"
     >
       <ShareIcon />
-    </TellTale>
+    </IconButton>
   )
 }

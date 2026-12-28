@@ -8,16 +8,13 @@ function NavLink({ href, active, children }: { href: string; active: boolean; ch
     <Link
       href={href}
       aria-current={active ? 'page' : undefined}
-      className={`relative inline-flex h-8 items-center rounded-full px-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors sm:px-3 sm:tracking-[0.12em] ${
-        active ? 'text-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+      className={`relative inline-flex h-9 items-center rounded-lg px-2 text-[15px] transition-colors sm:px-2.5 ${
+        active ? 'font-medium text-foreground' : 'text-[#3A352F] hover:bg-muted hover:text-foreground'
       }`}
     >
       {children}
       {active ? (
-        <span
-          aria-hidden
-          className="absolute inset-x-2.5 -bottom-[11px] h-[2px] rounded-full bg-led shadow-led"
-        />
+        <span aria-hidden className="absolute inset-x-2 -bottom-[13px] h-[2px] rounded-full bg-primary" />
       ) : null}
     </Link>
   )

@@ -54,7 +54,7 @@ export function OnboardingForm() {
           name="bio"
           maxLength={160}
           autoComplete="off"
-          placeholder="e.g. Concept artist · Blender · trucks mostly"
+          placeholder="e.g. Painter · oils and charcoal · Lisbon"
           className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:ring-1 focus:ring-primary"
         />
       </div>

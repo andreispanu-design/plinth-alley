@@ -3,7 +3,6 @@
 import * as React from 'react'
 import * as AvatarPrimitive from '@radix-ui/react-avatar'
 import { cn } from '@/lib/utils'
-import { PlinthGlyph } from '@/components/plinth-glyph'
 
 const Avatar = React.forwardRef<
   React.ElementRef<typeof AvatarPrimitive.Root>,
@@ -12,7 +11,7 @@ const Avatar = React.forwardRef<
   <AvatarPrimitive.Root
     ref={ref}
     className={cn(
-      'relative flex h-9 w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-primary/25',
+      'relative flex h-9 w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-border',
       className
     )}
     {...props}
@@ -31,18 +30,15 @@ AvatarImage.displayName = AvatarPrimitive.Image.displayName
 const AvatarFallback = React.forwardRef<
   React.ElementRef<typeof AvatarPrimitive.Fallback>,
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback>
-  // `children` (initials) are intentionally dropped — we always show the car glyph.
->(({ className, children: _children, ...props }, ref) => (
+>(({ className, ...props }, ref) => (
   <AvatarPrimitive.Fallback
     ref={ref}
     className={cn(
-      'flex h-full w-full items-center justify-center rounded-full bg-primary/10 text-primary',
+      'flex h-full w-full items-center justify-center rounded-full bg-muted font-medium text-foreground',
       className
     )}
     {...props}
-  >
-    <PlinthGlyph className="h-[62%] w-[62%]" />
-  </AvatarPrimitive.Fallback>
+  />
 ))
 AvatarFallback.displayName = AvatarPrimitive.Fallback.displayName
 

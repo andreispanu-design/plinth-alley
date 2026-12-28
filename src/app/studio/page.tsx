@@ -47,7 +47,7 @@ function AlbumSection({ albums, username }: { albums: Album[]; username: string 
         {albums.map((album) => (
           <StudioAlbumCard key={album.id} album={album} username={username} />
         ))}
-        <NewWorkCard href="/upload/album" label="New album" hint="One or more renders" />
+        <NewWorkCard href="/upload/album" label="New album" hint="One or more pieces" />
       </div>
     </section>
   )
@@ -131,7 +131,7 @@ export default async function StudioPage({ searchParams }: Props) {
         <div className="flex flex-col gap-10">
           {total === 0 ? (
             <p className="max-w-prose text-sm text-muted-foreground">
-              Nothing here yet — use the tiles below to upload a design or start a poll.
+              Nothing here yet — use the tiles below to upload your work or start a poll.
             </p>
           ) : (
             <dl className="flex flex-wrap items-baseline gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">

@@ -13,7 +13,7 @@ function Chevron({ dir }: { dir: 'left' | 'right' }) {
 }
 
 /**
- * A set of renders. One image → a plain framed lightbox. Several → an inline
+ * A set of images. One image → a plain framed lightbox. Several → an inline
  * carousel (arrows, dots, a counter) that opens a full-screen gallery on click.
  */
 export function WorkCarousel({ images, alt }: { images: string[]; alt: string }) {
@@ -77,7 +77,7 @@ export function WorkCarousel({ images, alt }: { images: string[]; alt: string })
         <button
           type="button"
           onClick={() => go(-1)}
-          aria-label="Previous render"
+          aria-label="Previous image"
           className="absolute left-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-background/70 text-foreground backdrop-blur transition-colors hover:bg-background"
         >
           <Chevron dir="left" />
@@ -85,7 +85,7 @@ export function WorkCarousel({ images, alt }: { images: string[]; alt: string })
         <button
           type="button"
           onClick={() => go(1)}
-          aria-label="Next render"
+          aria-label="Next image"
           className="absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-background/70 text-foreground backdrop-blur transition-colors hover:bg-background"
         >
           <Chevron dir="right" />
@@ -102,7 +102,7 @@ export function WorkCarousel({ images, alt }: { images: string[]; alt: string })
             key={`${k}-${url}`}
             type="button"
             onClick={() => setI(k)}
-            aria-label={`Render ${k + 1}`}
+            aria-label={`Image ${k + 1}`}
             aria-current={k === i ? 'true' : undefined}
             className={`h-1.5 rounded-full transition-all ${
               k === i ? 'w-6 bg-primary' : 'w-1.5 bg-muted-foreground/40 hover:bg-muted-foreground/70'
@@ -145,7 +145,7 @@ export function WorkCarousel({ images, alt }: { images: string[]; alt: string })
             <button
               type="button"
               onClick={() => go(-1)}
-              aria-label="Previous render"
+              aria-label="Previous image"
               className="absolute left-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
             >
               <Chevron dir="left" />
@@ -156,7 +156,7 @@ export function WorkCarousel({ images, alt }: { images: string[]; alt: string })
             <button
               type="button"
               onClick={() => go(1)}
-              aria-label="Next render"
+              aria-label="Next image"
               className="absolute right-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
             >
               <Chevron dir="right" />

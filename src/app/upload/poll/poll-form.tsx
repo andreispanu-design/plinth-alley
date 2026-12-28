@@ -70,7 +70,7 @@ function ImagePicker({
         ) : null}
       </button>
       {url ? <p className="text-xs text-green-600">Image uploaded.</p> : null}
-      {error ? <p className="text-xs text-red-400">{error}</p> : null}
+      {error ? <p className="text-xs text-led">{error}</p> : null}
     </div>
   )
 }
@@ -111,7 +111,7 @@ export function PollForm() {
       <div className="flex flex-col gap-1.5">
         <label htmlFor="question" className="text-sm font-medium">Poll question</label>
         <input id="question" name="question" required minLength={5} maxLength={160}
-          placeholder="e.g. How should the next VW Golf face look?" className={inputClass} />
+          placeholder="e.g. Which palette should I take to the final canvas?" className={inputClass} />
       </div>
 
       <div className="flex flex-col gap-3">
@@ -127,12 +127,12 @@ export function PollForm() {
                   </button>
                 ) : null}
               </div>
-              <ImagePicker url={o.imageUrl} onChange={(url) => update(i, { imageUrl: url })} label="Choose this option’s render" />
+              <ImagePicker url={o.imageUrl} onChange={(url) => update(i, { imageUrl: url })} label="Choose this option’s image" />
               <input
                 value={o.label}
                 onChange={(e) => update(i, { label: e.target.value })}
                 maxLength={60}
-                placeholder="Short label — e.g. Sharp & angular"
+                placeholder="Short label — e.g. Warm ochres"
                 className={inputClass}
               />
             </div>

@@ -3,30 +3,29 @@
 @tailwind utilities;
 
 /*
- * "Obsidian & baby blue" — a dark, instrument-cluster theme.
- * Committed single palette (no light mode): near-black surfaces, one neon
- * Porsche-blue accent for anything actionable, violet only for "your vote".
- * Tokens are bare oklch components "L C H" so Tailwind can add an alpha
- * channel — see tailwind.config.ts (oklch(var(--x) / <alpha-value>)).
+ * Plinth Alley — palette A, "charcoal + blue spotlight" (see the branding canvas).
+ * Light gallery wall: warm off-white ground, white cards, charcoal type, and
+ * one spotlight blue for anything actionable. `led` is kept only as the
+ * danger/attention red. Tokens are bare oklch components "L C H" so Tailwind
+ * can add an alpha channel — see tailwind.config.ts.
  */
 @layer base {
   :root {
-    --background: 0.155 0.014 250;
-    --foreground: 0.94 0.008 240;
-    --card: 0.22 0.018 245;
-    --card-foreground: 0.94 0.008 240;
-    --muted: 0.265 0.02 245;
-    --muted-foreground: 0.66 0.018 245;
-    --primary: 0.87 0.09 210;
-    --primary-deep: 0.66 0.09 222;
-    --primary-foreground: 0.17 0.014 250;
-    --accent: 0.71 0.14 300;
-    --accent-foreground: 0.17 0.014 250;
-    --border: 0.33 0.022 243;
-    --ring: 0.87 0.09 210;
-    --radius: 1rem;
-    /* radiant stop-light red — decorative only (LED bar accents) */
-    --led: 0.63 0.25 25;
+    --background: 0.970 0.007 88.6; /* #F7F5F0 */
+    --foreground: 0.212 0.006 56.0; /* #1B1816 */
+    --card: 1 0 0; /* #FFFFFF */
+    --card-foreground: 0.212 0.006 56.0;
+    --muted: 0.941 0.012 84.6; /* #EFEBE3 */
+    --muted-foreground: 0.441 0.019 67.3; /* #5A5148 */
+    --primary: 0.552 0.247 266.2; /* #2F5BFF */
+    --primary-deep: 0.476 0.221 266.4; /* #2447D6 */
+    --primary-foreground: 1 0 0;
+    --accent: 0.212 0.006 56.0; /* charcoal — "your vote" */
+    --accent-foreground: 0.970 0.007 88.6;
+    --border: 0.914 0.012 84.6; /* #E6E2DA */
+    --ring: 0.552 0.247 266.2;
+    --radius: 0.75rem;
+    --led: 0.556 0.168 31.5; /* #C2412D — danger / attention */
   }
 }
 
@@ -36,19 +35,9 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
-    /* baby-blue bloom top-right, warm ember bottom-left, faint hex weave over all */
-    background-image:
-      radial-gradient(48% 42% at 100% 0%, oklch(var(--primary) / 0.13), transparent 62%),
-      radial-gradient(44% 44% at 0% 100%, oklch(0.62 0.15 45 / 0.07), transparent 60%),
-      url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='28'%20height='49'%20viewBox='0%200%2028%2049'%3E%3Cg%20fill-rule='evenodd'%3E%3Cg%20fill='%23ffffff'%20fill-opacity='0.035'%3E%3Cpath%20d='M13.99%209.25l13%207.5v15l-13%207.5L1%2031.75v-15l12.99-7.5zM3%2017.9v12.7l10.99%206.34%2011-6.35V17.9l-11-6.34L3%2017.9zM0%2015l12.98-7.5V0h-2v6.35L0%2012.69v2.3zm0%2018.5L12.98%2041v8h-2v-6.85L0%2035.81v-2.3zM15%200v7.5L27.99%2015H28v-2.31h-.01L17%206.35V0h-2zm0%2049v-8l12.99-7.5H28v2.31h-.01L17%2042.15V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    background-repeat: no-repeat, no-repeat, repeat;
-    background-attachment: fixed;
-  }
-  /* iOS Safari mishandles fixed backgrounds (jank / flicker on scroll) */
-  @media (max-width: 640px) {
-    body {
-      background-attachment: scroll;
-    }
+    /* full-bleed bands (see .full-bleed) use 100vw, which includes the
+       scrollbar on desktop — clip so that never adds a horizontal scroll */
+    overflow-x: clip;
   }
   h1,
   h2,
@@ -56,13 +45,16 @@
   h4,
   h5 {
     @apply font-display;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
 }
 
 @layer components {
-  .text-glow {
-    text-shadow: 0 0 18px oklch(var(--primary) / 0.5);
+  /* Break a band out of the centred page container to span the viewport. */
+  .full-bleed {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
   }
+
 }

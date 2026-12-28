@@ -1,42 +1,36 @@
 import { Suspense } from 'react'
 import type { Metadata, Viewport } from 'next'
-import { Chakra_Petch, Hanken_Grotesk, IBM_Plex_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, DM_Sans } from 'next/font/google'
 import { ClerkProvider } from '@clerk/nextjs'
-import { dark } from '@clerk/ui/themes'
 import { Navbar } from '@/components/navbar'
 import { SiteFooter } from '@/components/site-footer'
 import { ToastProvider } from '@/components/ui/toast'
 import { ToastFromParams } from '@/components/toast-from-params'
 import './globals.css'
 
-const display = Chakra_Petch({
+const display = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['600', '800'],
   variable: '--font-display',
   display: 'swap',
 })
 
-const body = Hanken_Grotesk({
+const body = DM_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '600'],
   variable: '--font-body',
   display: 'swap',
 })
 
-const mono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-mono',
-  display: 'swap',
-})
-
 export const metadata: Metadata = {
-  title: 'Plinth Alley — Car Concept & Voting Platform',
-  description: 'Build a portfolio of your car concept renders, then put the tough calls to a vote.',
+  title: 'Plinth Alley — Where emerging artists get seen',
+  description:
+    'Upload your work, build a portfolio, and let the community weigh in on the pieces you can’t decide between.',
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0b0f1a',
-  colorScheme: 'dark',
+  themeColor: '#F7F5F0',
+  colorScheme: 'light',
 }
 
 export default function RootLayout({
@@ -47,34 +41,34 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      className={`${display.variable} ${body.variable}`}
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col antialiased">
         <ClerkProvider
           afterSignOutUrl="/"
           appearance={{
-            theme: dark,
             variables: {
-              colorPrimary: 'oklch(0.87 0.09 210)',
-              colorForeground: 'oklch(0.94 0.008 240)',
-              colorMutedForeground: 'oklch(0.66 0.018 245)',
-              colorPrimaryForeground: 'oklch(0.17 0.014 250)',
-              colorBackground: 'oklch(0.155 0.014 250)',
-              colorInput: 'oklch(0.22 0.018 245)',
-              colorInputForeground: 'oklch(0.94 0.008 240)',
-              colorDanger: 'oklch(0.63 0.25 25)',
-              borderRadius: '1rem',
+              colorPrimary: '#2F5BFF',
+              colorForeground: '#1B1816',
+              colorMutedForeground: '#5A5148',
+              colorPrimaryForeground: '#FFFFFF',
+              colorBackground: '#FFFFFF',
+              colorInput: '#FFFFFF',
+              colorInputForeground: '#1B1816',
+              colorDanger: '#C2412D',
+              colorNeutral: '#1B1816',
+              borderRadius: '0.625rem',
               fontFamily: 'var(--font-body)',
             },
             elements: {
-              card: { border: '1px solid oklch(0.33 0.022 243)', boxShadow: 'none' },
+              card: { border: '1px solid #E6E2DA', boxShadow: 'none' },
             },
           }}
         >
           <ToastProvider>
             <Navbar />
-            <main className="container flex-1 py-6 sm:py-8">{children}</main>
+            <main className="container max-w-[1152px] flex-1 py-6 sm:py-8">{children}</main>
             <SiteFooter />
             <Suspense fallback={null}>
               <ToastFromParams />

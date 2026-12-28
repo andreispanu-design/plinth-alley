@@ -17,7 +17,7 @@ import { Button } from '@/components/ui/button'
 import { WorkCarousel } from '@/components/work-carousel'
 import { FollowButton } from '@/components/follow-button'
 import { BackButton } from '@/components/back-button'
-import { FlagIcon } from '@/components/icons'
+import { PollIcon } from '@/components/icons'
 import type { Album, Poll } from '@/types'
 
 type Props = { params: Promise<{ username: string }> }
@@ -66,7 +66,7 @@ function PollsSection({ username, polls }: { username: string; polls: Poll[] }) 
                   <Image src={cover} alt={poll.question} fill className="object-cover" sizes="360px" />
                 ) : null}
                 <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-background/80 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-primary backdrop-blur">
-                  <FlagIcon className="text-[11px]" />
+                  <PollIcon className="text-[11px]" />
                   {poll.isClosed ? 'Closed' : 'Open'}
                 </span>
               </Link>
@@ -89,7 +89,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!profile) return { title: 'Not found — Plinth Alley' }
   return {
     title: `@${profile.username} — Plinth Alley`,
-    description: profile.bio ?? `Concept renders by @${profile.username}`,
+    description: profile.bio ?? `Work by @${profile.username}`,
   }
 }
 
@@ -115,13 +115,9 @@ export default async function ProfilePage({ params }: Props) {
   return (
     <div className="mx-auto flex max-w-screen-xl flex-col gap-6">
       <BackButton fallback="/" label="Back" />
-      <header className="relative overflow-hidden rounded-xl border border-border bg-gradient-to-b from-muted/40 to-card p-6 sm:p-8">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-primary/10 blur-3xl"
-        />
+      <header className="relative overflow-hidden rounded-xl border border-border bg-card p-6 sm:p-8">
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
-          <Avatar className="h-20 w-20 shrink-0 shadow-glow-sm ring-2 ring-primary/40 ring-offset-4 ring-offset-card">
+          <Avatar className="h-20 w-20 shrink-0">
             <AvatarImage src={profile.avatarUrl ?? undefined} alt={profile.username} />
             <AvatarFallback className="text-xl">
               {profile.username.slice(0, 2).toUpperCase()}
@@ -133,7 +129,7 @@ export default async function ProfilePage({ params }: Props) {
               Portfolio
             </p>
             <h1 className="text-3xl sm:text-4xl">
-              <span className="font-sans font-normal text-[0.72em] text-primary text-glow">@</span>
+              <span className="font-sans font-normal text-[0.72em] text-primary">@</span>
               {profile.username}
             </h1>
             {profile.bio ? (

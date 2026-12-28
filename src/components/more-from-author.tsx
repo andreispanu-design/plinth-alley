@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Card, CardContent } from '@/components/ui/card'
-import { FlagIcon } from '@/components/icons'
+import { PollIcon } from '@/components/icons'
 import type { FeedItem } from '@/types'
 
 /** A small "more from this author" strip — mixed albums and polls. */
@@ -34,7 +34,7 @@ export function MoreFromAuthor({ items, username }: { items: FeedItem[]; usernam
                   ) : null}
                   {!isAlbum ? (
                     <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-background/80 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-primary backdrop-blur">
-                      <FlagIcon className="text-[11px]" />
+                      <PollIcon className="text-[11px]" />
                       Poll
                     </span>
                   ) : count > 1 ? (

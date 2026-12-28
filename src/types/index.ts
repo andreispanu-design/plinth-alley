@@ -31,7 +31,7 @@ export interface ReactionSummary {
 }
 
 /**
- * The only "design" content type. Holds its images directly — a single
+ * The only "artwork" content type. Holds its images directly — a single
  * drawing is just a one-image album. Never contains a poll.
  */
 export interface Album {
@@ -54,7 +54,7 @@ export interface FeedAlbum extends Album {
   reactions: ReactionSummary
 }
 
-/** One choice in a poll — a render the community votes between. */
+/** One choice in a poll — a piece the community votes between. */
 export interface PollOption {
   id: string
   label: string

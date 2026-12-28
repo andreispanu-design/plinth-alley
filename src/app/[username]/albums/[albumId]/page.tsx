@@ -100,7 +100,7 @@ export default async function AlbumPage({ params }: Props) {
         ) : album.images.length > 1 ? (
           <div className="flex flex-col gap-2 pt-2">
             <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-              Renders
+              Images
             </h2>
             <AlbumMedia images={album.images} alt={album.title} layout={album.layout} />
           </div>

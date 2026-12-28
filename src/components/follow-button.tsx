@@ -3,9 +3,9 @@
 import { useState, useTransition } from 'react'
 import { SignInButton } from '@clerk/nextjs'
 import { toggleFollow } from '@/app/actions'
-import { TellTale } from '@/components/ui/tell-tale'
+import { IconButton } from '@/components/ui/icon-button'
 import { useToast } from '@/components/ui/toast'
-import { HeadlightIcon } from '@/components/icons'
+import { FollowIcon, FollowingIcon } from '@/components/icons'
 
 type Size = 'default' | 'sm' | 'xs'
 
@@ -21,7 +21,7 @@ export function FollowButton({
   /** false when signed out or viewing your own profile */
   canFollow: boolean
   size?: Size
-  /** 'icon' = headlight toggle (feed); 'pill' = labelled button */
+  /** 'icon' = round icon toggle (feed); 'pill' = labelled button */
   variant?: 'pill' | 'icon'
 }) {
   const [following, setFollowing] = useState(initialFollowing)
@@ -57,12 +57,12 @@ export function FollowButton({
     runToggle(!following)
   }
 
-  // ---- icon variant (headlight tell-tale) ---------------------------------
+  // ---- icon variant (round toggle) ----------------------------------------
   if (variant === 'icon') {
-    const title = following ? `Following @${username} — turn off` : `Follow @${username}`
+    const title = following ? `Following @${username} — unfollow` : `Follow @${username}`
     const iconBtn = (
-      <TellTale
-        tone={following ? 'lit' : 'neutral'}
+      <IconButton
+        tone={following ? 'active' : 'neutral'}
         size="sm"
         onClick={canFollow ? onClick : undefined}
         disabled={pending}
@@ -70,8 +70,8 @@ export function FollowButton({
         aria-label={title}
         title={title}
       >
-        <HeadlightIcon on={following} />
-      </TellTale>
+        {following ? <FollowingIcon /> : <FollowIcon />}
+      </IconButton>
     )
     if (!canFollow) return <SignInButton mode="modal">{iconBtn}</SignInButton>
     return iconBtn
@@ -81,12 +81,9 @@ export function FollowButton({
   if (size === 'xs' && following) return null
 
   const dims =
-    size === 'xs'
-      ? 'h-6 px-2.5 text-[10px]'
-      : size === 'sm'
-        ? 'h-8 px-3.5 text-[11px]'
-        : 'h-9 px-5 text-xs'
-  const base = `inline-flex items-center justify-center rounded-full font-display font-semibold uppercase tracking-[0.03em] transition-[background-color,box-shadow,filter,border-color,color] disabled:opacity-50 ${dims}`
+    size === 'xs' ? 'h-7 px-2.5 text-xs' : size === 'sm' ? 'h-9 px-3.5 text-sm' : 'h-10 px-5 text-sm'
+  const base = `inline-flex items-center justify-center rounded-[10px] font-medium transition-colors disabled:opacity-50 ${dims}`
+  const solid = 'bg-primary text-primary-foreground hover:bg-primary-deep'
 
   if (!canFollow) {
     if (following) return null
@@ -94,7 +91,7 @@ export function FollowButton({
       <SignInButton mode="modal">
         <button
           type="button"
-          className={`${base} bg-gradient-to-b from-primary to-primary-deep text-primary-foreground shadow-glow hover:brightness-110`}
+          className={`${base} ${solid}`}
         >
           Follow
         </button>
@@ -115,13 +112,13 @@ export function FollowButton({
         aria-pressed={following}
         className={
           following
-            ? `${base} border ${hover ? 'border-led/50 text-led' : 'border-border text-foreground'}`
-            : `${base} bg-gradient-to-b from-primary to-primary-deep text-primary-foreground shadow-glow hover:brightness-110`
+            ? `${base} border-[1.5px] ${hover ? 'border-led/60 text-led' : 'border-foreground/25 text-foreground'}`
+            : `${base} ${solid}`
         }
       >
         {label}
       </button>
-      {error ? <span className="text-[11px] text-red-400">{error}</span> : null}
+      {error ? <span className="text-[11px] text-led">{error}</span> : null}
     </div>
   )
 }

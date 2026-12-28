@@ -38,7 +38,7 @@ export default async function NewAlbumPage() {
           <CardHeader>
             <h1 className="text-xl font-semibold tracking-tight">New album</h1>
             <p className="text-sm text-muted-foreground">
-              One or more renders of a design — a single drawing is just an album with one image.
+              One or more images of your work — a single piece is just an album with one image.
             </p>
           </CardHeader>
           <CardContent>

@@ -19,11 +19,11 @@ export default function TermsPage() {
 
       <div className="flex flex-col gap-1.5">
         <h1 className="text-3xl">Terms of Service</h1>
-        <p className="text-sm text-muted-foreground">Last updated October 2, 2026.</p>
+        <p className="text-sm text-muted-foreground">Last updated December 28, 2026.</p>
       </div>
 
       <p className="text-sm leading-relaxed text-muted-foreground">
-        These terms cover using Plinth Alley — uploading renders, posting polls, voting, following,
+        These terms cover using Plinth Alley — uploading your work, posting polls, voting, following,
         and everything else on the site. By creating an account or using Plinth Alley, you’re
         agreeing to them. If something here doesn’t work for you, the simplest option is not to
         use the site.
@@ -40,10 +40,10 @@ export default function TermsPage() {
 
       <Section title="2. Only post what’s actually yours">
         <p>
-          This is the big one. Plinth Alley is a place to share <em>your</em> design work — renders
-          you made, sketches you drew, concepts you built. Don’t upload images you don’t have the
-          rights to: no photos pulled from the internet, no manufacturer press shots, no other
-          artists’ portfolios, no stock photography. If you didn’t create it or don’t have explicit
+          This is the big one. Plinth Alley is a place to share <em>your</em> work — paintings
+          you made, sketches you drew, pieces you built. Don’t upload images you don’t have the
+          rights to: no photos pulled from the internet, no gallery or press shots of someone
+          else’s work, no other artists’ portfolios, no stock photography. If you didn’t create it or don’t have explicit
           permission to post it, it doesn’t belong here.
         </p>
         <p>
@@ -58,9 +58,9 @@ export default function TermsPage() {
 
       <Section title="3. Be nice">
         <p>
-          Plinth Alley is small and built around sharing design work and opinions on it — keep
+          Plinth Alley is small and built around sharing work and opinions on it — keep
           feedback constructive. No harassment, hate speech, threats, impersonation, or targeted
-          abuse of other users. Reactions are positive-only by design; if you don’t like a design,
+          abuse of other users. Reactions are positive-only by design; if you don’t like a piece,
           scroll past it rather than piling on in whatever way the platform allows.
         </p>
         <p>No spam, no scraping, no automated or bot accounts, no trying to manipulate votes.</p>

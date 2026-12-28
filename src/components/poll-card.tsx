@@ -5,7 +5,8 @@ import Image from 'next/image'
 import { castVote } from '@/app/actions'
 import { pollTiming } from '@/lib/format'
 import { useToast } from '@/components/ui/toast'
-import { BrakeIcon, FlagIcon, SignalIcon } from '@/components/icons'
+import { LockIcon, TrophyIcon } from '@/components/icons'
+import { buttonVariants } from '@/components/ui/button'
 import type { Poll } from '@/types'
 
 export function PollCard({ poll }: { poll: Poll }) {
@@ -65,7 +66,7 @@ export function PollCard({ poll }: { poll: Poll }) {
         <p className="font-display text-sm font-semibold">{poll.question}</p>
         <span className="flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
           {!poll.isClosed ? (
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-led shadow-led" />
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />
           ) : null}
           {timing}
         </span>
@@ -74,10 +75,8 @@ export function PollCard({ poll }: { poll: Poll }) {
       {!showResults ? (
         <>
           <div className={hasImages ? 'grid gap-2 sm:grid-cols-2' : 'flex flex-col gap-2'}>
-            {poll.options.map((o, i) => {
+            {poll.options.map((o) => {
               const isSelected = selected === o.id
-              const signalDir =
-                poll.options.length === 2 ? (i === 0 ? 'left' : 'right') : null
               return (
                 <button
                   key={o.id}
@@ -98,20 +97,14 @@ export function PollCard({ poll }: { poll: Poll }) {
                   <span className="flex items-center gap-2 px-3 py-2 text-sm">
                     <span
                       className={`inline-flex shrink-0 items-center text-[15px] ${
-                        isSelected
-                          ? 'text-primary [filter:drop-shadow(0_0_6px_currentColor)]'
-                          : 'text-muted-foreground/50'
-                      } ${isSelected && signalDir ? 'animate-pulse' : ''}`}
+                        isSelected ? 'text-primary' : 'text-muted-foreground/60'
+                      }`}
                     >
-                      {signalDir ? (
-                        <SignalIcon dir={signalDir} />
-                      ) : (
-                        <span
-                          className={`inline-block h-3 w-3 rounded-full border ${
-                            isSelected ? 'border-primary bg-primary' : 'border-current'
-                          }`}
-                        />
-                      )}
+                      <span
+                        className={`inline-block h-3.5 w-3.5 rounded-full border-[1.5px] ${
+                          isSelected ? 'border-primary bg-primary shadow-[inset_0_0_0_2px_white]' : 'border-current'
+                        }`}
+                      />
                     </span>
                     {o.label}
                   </span>
@@ -120,13 +113,13 @@ export function PollCard({ poll }: { poll: Poll }) {
             })}
           </div>
 
-          {error ? <p className="text-xs text-red-400">{error}</p> : null}
+          {error ? <p className="text-xs text-led">{error}</p> : null}
 
           <button
             type="button"
             onClick={submit}
             disabled={!selected || pending}
-            className="inline-flex h-9 items-center justify-center rounded-full bg-gradient-to-b from-primary to-primary-deep px-5 font-display text-xs font-semibold uppercase tracking-[0.03em] text-primary-foreground shadow-glow transition-[filter] hover:brightness-110 disabled:opacity-40"
+            className={buttonVariants({ size: 'sm', className: 'self-start px-5' })}
           >
             {pending ? 'Voting…' : 'Cast your vote'}
           </button>
@@ -148,7 +141,7 @@ export function PollCard({ poll }: { poll: Poll }) {
                   key={o.id}
                   className={`flex flex-col overflow-hidden rounded-md border ${
                     won
-                      ? 'border-led/60'
+                      ? 'border-foreground/50'
                       : top
                         ? 'border-primary/40'
                         : mine
@@ -160,8 +153,8 @@ export function PollCard({ poll }: { poll: Poll }) {
                     <span className="relative block aspect-video w-full bg-muted">
                       <Image src={o.imageUrl} alt={o.label} fill className="object-cover" sizes="320px" />
                       {won ? (
-                        <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-led px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-white">
-                          <FlagIcon className="text-[11px]" />
+                        <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-foreground px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-background">
+                          <TrophyIcon className="text-[11px]" />
                           Winner
                         </span>
                       ) : top ? (
@@ -194,7 +187,7 @@ export function PollCard({ poll }: { poll: Poll }) {
                       <div
                         className={`h-full rounded-full ${
                           won
-                            ? 'bg-led'
+                            ? 'bg-foreground'
                             : top
                               ? 'bg-primary'
                               : mine
@@ -209,12 +202,12 @@ export function PollCard({ poll }: { poll: Poll }) {
               )
             })}
           </div>
-          {error ? <p className="text-xs text-red-400">{error}</p> : null}
+          {error ? <p className="text-xs text-led">{error}</p> : null}
           <p className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
             {poll.isClosed ? (
-              <FlagIcon className="shrink-0 text-[13px] text-led" />
+              <TrophyIcon className="shrink-0 text-[13px] text-foreground" />
             ) : voted ? (
-              <BrakeIcon className="shrink-0 text-[22px] text-led [filter:drop-shadow(0_0_7px_currentColor)]" />
+              <LockIcon className="shrink-0 text-[13px] text-foreground" />
             ) : null}
             {total} vote{total === 1 ? '' : 's'} ·{' '}
             {poll.isClosed

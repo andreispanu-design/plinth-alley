@@ -62,10 +62,10 @@ export async function updateAlbumImages(albumId: string, images: string[]): Prom
   if (!userId) return { ok: false, error: 'Not signed in.' }
   if (!supabaseConfigured()) return { ok: false, error: 'Database not connected.' }
   if (!Array.isArray(images) || images.length < 1 || images.length > MAX_ALBUM_IMAGES) {
-    return { ok: false, error: `Keep between 1 and ${MAX_ALBUM_IMAGES} renders.` }
+    return { ok: false, error: `Keep between 1 and ${MAX_ALBUM_IMAGES} images.` }
   }
   if (!images.every((u) => typeof u === 'string' && CLOUDINARY_URL_RE.test(u))) {
-    return { ok: false, error: 'Invalid render.' }
+    return { ok: false, error: 'Invalid image.' }
   }
 
   const owns = await ownerOnly('albums', albumId, userId)
@@ -73,12 +73,12 @@ export async function updateAlbumImages(albumId: string, images: string[]): Prom
 
   const db = supabaseServer()
   const { error: deleteError } = await db.from('album_images').delete().eq('album_id', albumId)
-  if (deleteError) return { ok: false, error: 'Could not update renders.' }
+  if (deleteError) return { ok: false, error: 'Could not update images.' }
 
   const { error: insertError } = await db
     .from('album_images')
     .insert(images.map((image_url, position) => ({ album_id: albumId, image_url, position })))
-  if (insertError) return { ok: false, error: 'Could not save renders.' }
+  if (insertError) return { ok: false, error: 'Could not save images.' }
 
   revalidatePath('/')
   revalidatePath('/studio')

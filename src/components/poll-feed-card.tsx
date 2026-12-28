@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { PollCard } from '@/components/poll-card'
 import { ReactionBar } from '@/components/reaction-bar'
 import { FollowButton } from '@/components/follow-button'
-import { SignalIcon } from '@/components/icons'
+import { PollIcon } from '@/components/icons'
 import type { FeedPoll } from '@/types'
 
 export function PollFeedCard({
@@ -51,10 +51,9 @@ export function PollFeedCard({
             Poll · closed
           </span>
         ) : (
-          <span className="ml-auto flex shrink-0 items-center gap-2 rounded-full border border-led/40 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.13em] text-foreground">
-            <SignalIcon dir="left" className="animate-pulse text-[13px] text-led" />
+          <span className="ml-auto flex shrink-0 items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.13em] text-primary-deep">
+            <PollIcon className="text-[12px]" />
             Poll · open
-            <SignalIcon dir="right" className="animate-pulse text-[13px] text-led" />
           </span>
         )}
       </CardHeader>
