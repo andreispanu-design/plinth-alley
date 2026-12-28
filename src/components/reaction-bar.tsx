@@ -9,8 +9,12 @@ const KINDS: { kind: ReactionKind; label: string; icon: ReactNode }[] = [
   {
     kind: 'like',
     label: 'Nice work',
+    // paintbrush
     icon: (
-      <path d="M7 10v11M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3l4.34-8.68A1.5 1.5 0 0 1 15 3z" />
+      <>
+        <path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-3-3Z" />
+        <path d="M9 12c-2.5 0-4 1.8-4 4 0 1.6-.8 2.8-2.5 3.6C4 21 5.6 21.5 7.5 21.5c3 0 4.5-2.2 4.5-4.5Z" />
+      </>
     ),
   },
   {
@@ -21,10 +25,14 @@ const KINDS: { kind: ReactionKind; label: string; icon: ReactNode }[] = [
     ),
   },
   {
+    // stored as 'fire' in the database; shown as "Stunning" with sparkles
     kind: 'fire',
-    label: 'Fire',
+    label: 'Stunning',
     icon: (
-      <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5Z" />
+      <>
+        <path d="M11 3 12.8 8.2 18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8Z" />
+        <path d="M18.5 15.5 19.3 17.7 21.5 18.5 19.3 19.3 18.5 21.5 17.7 19.3 15.5 18.5 17.7 17.7Z" />
+      </>
     ),
   },
 ]
