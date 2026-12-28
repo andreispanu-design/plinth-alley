@@ -8,7 +8,7 @@ import type { ReactionKind, ReactionSummary } from '@/types'
 const KINDS: { kind: ReactionKind; label: string; icon: ReactNode }[] = [
   {
     kind: 'like',
-    label: 'Nice work',
+    label: 'Nicely done',
     // paintbrush
     icon: (
       <>

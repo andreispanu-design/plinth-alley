@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Plinth Alley — Where emerging artists get seen',
     short_name: 'Plinth Alley',
-    description: 'Upload your work, build a portfolio, and let the community weigh in on the pieces you can’t decide between.',
+    description: 'Share your art, build a portfolio, and let the community weigh in on the pieces you can’t decide between.',
     start_url: '/',
     display: 'standalone',
     background_color: '#F7F5F0',

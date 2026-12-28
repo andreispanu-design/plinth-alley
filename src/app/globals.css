@@ -51,6 +51,15 @@
 }
 
 @layer components {
+  /* Horizontal scrollers (feed carousels) that swipe but show no scrollbar. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Break a band out of the centred page container to span the viewport. */
   .full-bleed {
     width: 100vw;

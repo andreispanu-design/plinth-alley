@@ -8,7 +8,16 @@ const ACCEPT = 'image/png,image/jpeg,image/webp'
 const MAX_BYTES = 5 * 1024 * 1024
 
 /** The same dashed "+" tile as NewWorkCard, sized to sit in the thumbnail grid. */
-function AddWorksTile({ onAdd, disabled }: { onAdd: (url: string) => void; disabled?: boolean }) {
+function AddWorksTile({
+  onAdd,
+  disabled,
+  large,
+}: {
+  onAdd: (url: string) => void
+  disabled?: boolean
+  /** Fill the parent's free space (the empty state) instead of a thumbnail-sized tile. */
+  large?: boolean
+}) {
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -47,7 +56,7 @@ function AddWorksTile({ onAdd, disabled }: { onAdd: (url: string) => void; disab
   }
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className={`flex flex-col gap-1.5 ${large ? 'flex-1' : ''}`}>
       <input
         ref={inputRef}
         type="file"
@@ -60,17 +69,17 @@ function AddWorksTile({ onAdd, disabled }: { onAdd: (url: string) => void; disab
         type="button"
         onClick={() => inputRef.current?.click()}
         disabled={disabled || uploading}
-        className="group flex aspect-video flex-col items-center justify-center gap-2 rounded-md border border-dashed border-primary/40 bg-primary/[0.04] text-center transition-colors hover:border-primary/70 hover:bg-primary/10 disabled:pointer-events-none disabled:opacity-50"
+        className={`group flex flex-col items-center justify-center gap-2 rounded-[10px] ${large ? 'min-h-[280px] flex-1 gap-3' : 'aspect-video'} border-[1.5px] border-dashed border-foreground/20 bg-background text-center transition-colors hover:border-primary hover:bg-primary/5 disabled:pointer-events-none disabled:opacity-50`}
       >
-        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/50 text-primary shadow-glow-sm transition-transform group-hover:scale-110">
+        <span className={`flex items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-110 ${large ? 'h-12 w-12' : 'h-9 w-9'}`}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden>
             <path d="M12 5v14M5 12h14" />
           </svg>
         </span>
-        <span className="font-display text-xs font-semibold uppercase tracking-[0.04em]">
+        <span className={large ? 'text-base font-medium' : 'text-sm font-medium'}>
           {uploading ? 'Uploading…' : 'Add images'}
         </span>
-        <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+        <span className="text-xs text-muted-foreground">
           PNG, JPG or WEBP · 5MB
         </span>
       </button>
@@ -89,12 +98,15 @@ export function WorksEditor({
   onChange,
   onRemove,
   disabled,
+  fillEmpty,
 }: {
   images: string[]
   onChange: (next: string[]) => void
   /** If given, used for the remove button instead of onChange — lets the caller gate it behind a confirmation. */
   onRemove?: (index: number) => void
   disabled?: boolean
+  /** With no images yet, let the add tile fill the parent's free space. */
+  fillEmpty?: boolean
 }) {
   function move(i: number, dir: -1 | 1) {
     const j = i + dir
@@ -104,8 +116,16 @@ export function WorksEditor({
     onChange(next)
   }
 
+  if (fillEmpty && images.length === 0) {
+    return (
+      <div className="flex flex-1 flex-col">
+        <AddWorksTile large onAdd={(url) => onChange([...images, url])} disabled={disabled} />
+      </div>
+    )
+  }
+
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
       {images.map((url, i) => (
         <div key={`${i}-${url}`} className="relative overflow-hidden rounded-md border border-border">
           <div className="relative aspect-video w-full bg-muted">

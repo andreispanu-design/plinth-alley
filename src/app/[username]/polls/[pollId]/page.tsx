@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { LinkifiedText } from '@/components/linkified-text'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { auth } from '@clerk/nextjs/server'
@@ -106,7 +107,7 @@ export default async function PollPage({ params }: Props) {
 
         {poll.description ? (
           <p className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
-            {poll.description}
+            <LinkifiedText text={poll.description} />
           </p>
         ) : null}
 

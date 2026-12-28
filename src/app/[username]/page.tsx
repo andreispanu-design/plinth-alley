@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ProfileLinks } from '@/components/profile-links'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -140,6 +141,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
             {profile.bio ? (
               <p className="mt-1.5 max-w-prose text-sm text-muted-foreground">{profile.bio}</p>
             ) : null}
+            <ProfileLinks profile={profile} className="mt-3" />
             <dl className="mt-3.5 flex flex-wrap items-baseline gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
               <div className="flex items-baseline gap-1.5">
                 <dt className="sr-only">Showcase pieces</dt>
@@ -164,9 +166,14 @@ export default async function ProfilePage({ params, searchParams }: Props) {
           </div>
 
           {isOwnProfile ? (
-            <Button asChild variant="outline" size="sm" className="shrink-0 self-start sm:self-center">
-              <Link href="/studio">Manage in Studio</Link>
-            </Button>
+            <div className="flex shrink-0 gap-2 self-start sm:self-center">
+              <Button asChild variant="outline" size="sm">
+                <Link href="/studio/profile">Edit profile</Link>
+              </Button>
+              <Button asChild variant="outline" size="sm">
+                <Link href="/studio">Manage in Studio</Link>
+              </Button>
+            </div>
           ) : (
             <div className="shrink-0 self-start sm:self-center">
               <FollowButton

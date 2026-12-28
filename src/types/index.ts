@@ -1,11 +1,23 @@
+import type { CategorySlug } from '@/lib/constants'
+
 export type Visibility = 'private' | 'showcase'
 export type AlbumLayout = 'grid' | 'slider'
+
+export interface ProfileLink {
+  label: string
+  /** Always an absolute http(s) URL — see normalizeUrl in src/lib/links.ts. */
+  url: string
+}
 
 export interface Profile {
   id: string
   username: string
   avatarUrl: string | null
   bio: string | null
+  /** Up to 5 outbound links (website, shop, socials …). */
+  links: ProfileLink[]
+  commissionsOpen: boolean
+  commissionsUrl: string | null
   /** Set by an admin. Blocked from posting/voting/reacting; hidden from the feed + portfolio. */
   suspended: boolean
   createdAt: string
@@ -43,6 +55,8 @@ export interface Album {
   visibility: Visibility
   /** How the album's own page displays its images. */
   layout: AlbumLayout
+  /** 0–3 slugs from CATEGORIES (src/lib/constants.ts). */
+  categories: CategorySlug[]
   viewsCount: number
   createdAt: string
 }

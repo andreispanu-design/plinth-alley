@@ -1,15 +1,18 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { auth } from '@clerk/nextjs/server'
 import { getProfileByUserId, supabaseConfigured } from '@/lib/supabase/queries'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { BackButton } from '@/components/back-button'
-import { PlinthLogo } from '@/components/plinth-logo'
 import { AlbumForm } from './album-form'
 
 export const metadata: Metadata = { title: 'New album — Plinth Alley' }
 
-export default async function NewAlbumPage() {
+type Props = { searchParams: Promise<{ welcome?: string }> }
+
+export default async function NewAlbumPage({ searchParams }: Props) {
+  const welcome = (await searchParams).welcome === '1'
   const { userId } = await auth()
   if (!userId) redirect('/sign-in')
 
@@ -31,24 +34,31 @@ export default async function NewAlbumPage() {
   if (!profile) redirect('/onboarding')
 
   return (
-    <div className="mx-auto flex max-w-screen-xl flex-col gap-4">
-      <BackButton fallback="/studio" label="Studio" />
-      <div className="grid gap-5 xl:grid-cols-[1fr_300px]">
-        <Card className="max-w-4xl">
-          <CardHeader>
-            <h1 className="text-xl font-semibold tracking-tight">New album</h1>
-            <p className="text-sm text-muted-foreground">
-              One or more images of your work — a single piece is just an album with one image.
+    <div className="mx-auto flex max-w-screen-xl flex-col gap-5">
+      {welcome ? (
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="text-3xl tracking-[-0.02em]">Welcome, @{profile.username}</h1>
+            <p className="mt-1.5 text-muted-foreground">
+              Let’s get your first piece on the plinth. One image is fine, or upload a whole series.
             </p>
-          </CardHeader>
-          <CardContent>
-            <AlbumForm />
-          </CardContent>
-        </Card>
-        <Card className="hidden overflow-hidden xl:block">
-          <PlinthLogo className="h-full w-full p-12 text-foreground" />
-        </Card>
-      </div>
+          </div>
+          <Link href="/studio" className="text-sm font-medium text-muted-foreground hover:text-foreground">
+            Skip for now
+          </Link>
+        </div>
+      ) : (
+        <>
+          <BackButton fallback="/studio" label="Studio" />
+          <div>
+            <h1 className="text-3xl tracking-[-0.02em]">New album</h1>
+            <p className="mt-1.5 text-muted-foreground">
+              Upload one piece or a whole series — a single piece is just an album with one image.
+            </p>
+          </div>
+        </>
+      )}
+      <AlbumForm />
     </div>
   )
 }

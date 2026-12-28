@@ -7,13 +7,15 @@ export function AlbumMedia({
   images,
   alt,
   layout,
+  artist,
 }: {
   images: string[]
   alt: string
   layout: AlbumLayout
+  artist?: string
 }) {
   if (layout === 'grid' && images.length > 1) {
-    return <ImageGrid images={images} alt={alt} />
+    return <ImageGrid images={images} alt={alt} artist={artist} />
   }
-  return <WorkCarousel images={images} alt={alt} />
+  return <WorkCarousel images={images} alt={alt} artist={artist} />
 }

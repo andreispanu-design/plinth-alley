@@ -25,7 +25,7 @@ const body = DM_Sans({
 export const metadata: Metadata = {
   title: 'Plinth Alley — Where emerging artists get seen',
   description:
-    'Upload your work, build a portfolio, and let the community weigh in on the pieces you can’t decide between.',
+    'Share your art, build a portfolio, and let the community weigh in on the pieces you can’t decide between.',
 }
 
 export const viewport: Viewport = {

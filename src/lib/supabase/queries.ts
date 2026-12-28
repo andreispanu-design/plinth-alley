@@ -1,4 +1,6 @@
 import { supabaseServer } from '@/lib/supabase/server'
+import { isCategorySlug, type CategorySlug } from '@/lib/constants'
+import { normalizeUrl, parseProfileLinks } from '@/lib/links'
 import type {
   AdminContentItem,
   Album,
@@ -53,11 +55,16 @@ type ProfileRow = {
   username: string
   avatar_url: string | null
   bio: string | null
-  suspended: boolean
+  // Optional: some joins (e.g. getFollowing) select a narrower column set.
+  links?: unknown
+  commissions_open?: boolean | null
+  commissions_url?: string | null
+  suspended?: boolean | null
   created_at: string
 }
 
-const PROFILE_SELECT = 'id, username, avatar_url, bio, suspended, created_at'
+const PROFILE_SELECT =
+  'id, username, avatar_url, bio, links, commissions_open, commissions_url, suspended, created_at'
 
 type AuthorRow = { username: string; avatar_url: string | null } | null
 
@@ -68,6 +75,7 @@ type AlbumRow = {
   description: string | null
   visibility: 'private' | 'showcase'
   layout: 'grid' | 'slider'
+  categories: string[] | null
   views_count: number
   created_at: string
 }
@@ -102,7 +110,10 @@ function toProfile(row: ProfileRow): Profile {
     username: row.username,
     avatarUrl: row.avatar_url,
     bio: row.bio,
-    suspended: row.suspended,
+    links: parseProfileLinks(row.links),
+    commissionsOpen: Boolean(row.commissions_open),
+    commissionsUrl: row.commissions_url ? normalizeUrl(row.commissions_url) : null,
+    suspended: Boolean(row.suspended),
     createdAt: row.created_at,
   }
 }
@@ -119,6 +130,7 @@ function toAlbum(row: AlbumRow, images: string[]): Album {
     images,
     visibility: row.visibility,
     layout: row.layout,
+    categories: (row.categories ?? []).filter(isCategorySlug),
     viewsCount: row.views_count,
     createdAt: row.created_at,
   }
@@ -312,7 +324,7 @@ const getPollReactions = (ids: string[], viewerUserId: string | null) =>
 // albums
 // ---------------------------------------------------------------------------
 
-const ALBUM_SELECT = 'id, user_id, title, description, visibility, layout, views_count, created_at'
+const ALBUM_SELECT = 'id, user_id, title, description, visibility, layout, categories, views_count, created_at'
 const ALBUM_WITH_AUTHOR = `${ALBUM_SELECT}, profiles!inner(username, avatar_url)`
 
 /** Fill in each album's ordered images from album_images (mutates in place). */
@@ -491,7 +503,10 @@ async function getSuspendedUserIds(): Promise<string[]> {
 }
 
 /** The home feed — everyone's showcase albums and polls, newest first, mixed. */
-export async function getFeed(viewerUserId: string | null, limit = 40): Promise<FeedItem[]> {
+export async function getFeed(
+  viewerUserId: string | null,
+  { category = null, limit = 40 }: { category?: CategorySlug | null; limit?: number } = {}
+): Promise<FeedItem[]> {
   if (!supabaseConfigured()) return []
   const db = supabaseServer()
   const suspendedIds = await getSuspendedUserIds()
@@ -512,6 +527,9 @@ export async function getFeed(viewerUserId: string | null, limit = 40): Promise<
     albumQuery = albumQuery.not('user_id', 'in', `(${suspendedIds.join(',')})`)
     pollQuery = pollQuery.not('user_id', 'in', `(${suspendedIds.join(',')})`)
   }
+  // Categories belong to artwork only, so a category filter leaves polls out.
+  if (category) albumQuery = albumQuery.contains('categories', [category])
+  pollQuery = category ? pollQuery.limit(0) : pollQuery
 
   const [albumRes, pollRes] = await Promise.all([albumQuery, pollQuery])
   if (albumRes.error) throw albumRes.error

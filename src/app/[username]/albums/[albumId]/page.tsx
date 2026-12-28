@@ -3,7 +3,10 @@ import { notFound } from 'next/navigation'
 import { auth } from '@clerk/nextjs/server'
 import {
   getAlbumById,
+  getFollowStats,
   getMoreFromAuthor,
+  getProfileByUserId,
+  isFollowing,
   incrementAlbumViews,
   supabaseConfigured,
 } from '@/lib/supabase/queries'
@@ -15,6 +18,10 @@ import { BackButton } from '@/components/back-button'
 import { ShareButton } from '@/components/share-button'
 import { AlbumOwnerControls } from '@/components/album-owner-controls'
 import { MoreFromAuthor } from '@/components/more-from-author'
+import { ArtistCard } from '@/components/artist-card'
+import { LinkifiedText } from '@/components/linkified-text'
+import Link from 'next/link'
+import { categoryLabel } from '@/lib/constants'
 
 type Props = { params: Promise<{ username: string; albumId: string }> }
 
@@ -50,7 +57,12 @@ export default async function AlbumPage({ params }: Props) {
 
   if (!isOwner) await incrementAlbumViews(album.id)
 
-  const more = await getMoreFromAuthor(album.ownerId, { kind: 'album', id: album.id })
+  const [more, artist, stats, viewerFollows] = await Promise.all([
+    getMoreFromAuthor(album.ownerId, { kind: 'album', id: album.id }),
+    getProfileByUserId(album.ownerId),
+    getFollowStats(album.ownerId),
+    userId && !isOwner ? isFollowing(userId, album.ownerId) : Promise.resolve(false),
+  ])
   const posted = new Date(album.createdAt).toLocaleDateString(undefined, {
     year: 'numeric',
     month: 'long',
@@ -63,8 +75,7 @@ export default async function AlbumPage({ params }: Props) {
 
       <AlbumHero
         title={album.title}
-        cover={album.images[0]}
-        imagesCount={album.images.length}
+        images={album.images}
         author={album.author}
         posted={posted}
         viewsCount={album.viewsCount}
@@ -87,9 +98,24 @@ export default async function AlbumPage({ params }: Props) {
           ) : null}
         </div>
 
+        {album.categories.length > 0 ? (
+          <ul aria-label="Categories" className="flex flex-wrap gap-2">
+            {album.categories.map((slug) => (
+              <li key={slug}>
+                <Link
+                  href={`/?category=${slug}#feed`}
+                  className="inline-flex h-8 items-center rounded-full border border-border bg-card px-3 text-sm text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
+                >
+                  {categoryLabel(slug)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
         {album.description ? (
           <p className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
-            {album.description}
+            <LinkifiedText text={album.description} />
           </p>
         ) : null}
 
@@ -102,7 +128,7 @@ export default async function AlbumPage({ params }: Props) {
             <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
               Images
             </h2>
-            <AlbumMedia images={album.images} alt={album.title} layout={album.layout} />
+            <AlbumMedia images={album.images} alt={album.title} layout={album.layout} artist={album.author.username} />
           </div>
         ) : null}
 
@@ -114,6 +140,10 @@ export default async function AlbumPage({ params }: Props) {
           />
         </div>
       </div>
+
+      {artist ? (
+        <ArtistCard profile={artist} stats={stats} isOwn={isOwner} viewerFollows={viewerFollows} canFollow={Boolean(userId)} />
+      ) : null}
 
       <MoreFromAuthor items={more} username={album.author.username} />
     </div>

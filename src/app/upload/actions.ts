@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { auth } from '@clerk/nextjs/server'
 import { supabaseServer } from '@/lib/supabase/server'
 import { getProfileByUserId, supabaseConfigured } from '@/lib/supabase/queries'
-import { CLOUDINARY_URL_RE, MAX_ALBUM_IMAGES } from '@/lib/constants'
+import { CLOUDINARY_URL_RE, MAX_ALBUM_IMAGES, MAX_CATEGORIES, isCategorySlug } from '@/lib/constants'
 import type { AlbumLayout } from '@/types'
 
 export type UploadState = { error: string | null }
@@ -41,6 +41,7 @@ export async function createAlbum(_prev: UploadState, formData: FormData): Promi
   const description = String(formData.get('description') ?? '').trim()
   const images = parseImages(formData.get('imagesJson'))
   const layout: AlbumLayout = String(formData.get('layout')) === 'grid' ? 'grid' : 'slider'
+  const categories = [...new Set(formData.getAll('categories').map(String))].filter(isCategorySlug)
 
   if (title.length < 3 || title.length > 120) {
     return { error: 'Give it a title between 3 and 120 characters.' }
@@ -51,11 +52,14 @@ export async function createAlbum(_prev: UploadState, formData: FormData): Promi
   if (!images) {
     return { error: `Add between 1 and ${MAX_ALBUM_IMAGES} images.` }
   }
+  if (categories.length < 1 || categories.length > MAX_CATEGORIES) {
+    return { error: `Pick between 1 and ${MAX_CATEGORIES} categories.` }
+  }
 
   const db = supabaseServer()
   const { data: album, error } = await db
     .from('albums')
-    .insert({ user_id: userId, title, description: description || null, layout })
+    .insert({ user_id: userId, title, description: description || null, layout, categories })
     .select('id')
     .single()
   if (error || !album) return { error: 'Could not save your album. Try again.' }

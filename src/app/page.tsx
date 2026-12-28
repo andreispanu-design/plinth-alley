@@ -1,25 +1,21 @@
 import Link from 'next/link'
 import { auth } from '@clerk/nextjs/server'
-import { getFeed, getFollowedIds, supabaseConfigured } from '@/lib/supabase/queries'
-import { AlbumFeedCard } from '@/components/album-feed-card'
-import { PollFeedCard } from '@/components/poll-feed-card'
+import { getFeed, supabaseConfigured } from '@/lib/supabase/queries'
+import { FeedTile } from '@/components/feed-tile'
 import { HomeHero } from '@/components/home-hero'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { ViewTabs, parseView } from '@/components/view-tabs'
+import { CategoryFilter } from '@/components/category-filter'
+import { categoryLabel, isCategorySlug } from '@/lib/constants'
 
-type Props = { searchParams: Promise<{ view?: string }> }
+type Props = { searchParams: Promise<{ category?: string }> }
 
 export default async function HomePage({ searchParams }: Props) {
-  const view = parseView((await searchParams).view)
   const { userId } = await auth()
-  const allItems = supabaseConfigured() ? await getFeed(userId) : []
-  const albumCount = allItems.filter((it) => it.kind === 'album').length
-  const pollCount = allItems.length - albumCount
-  // Artwork leads; polls live behind their own tab.
-  const items = allItems.filter((it) => (view === 'polls' ? it.kind === 'poll' : it.kind === 'album'))
-  const ownerIds = items.map((it) => (it.kind === 'album' ? it.album.ownerId : it.poll.ownerId))
-  const followed = await getFollowedIds(userId, [...new Set(ownerIds)])
+  const raw = (await searchParams).category ?? ''
+  const category = isCategorySlug(raw) ? raw : null
+  // Artwork and polls together, newest first, as a gallery grid. A category shows artwork only.
+  const items = supabaseConfigured() ? await getFeed(userId, { category }) : []
 
   return (
     <div className="mx-auto -mb-6 flex max-w-[1120px] flex-col sm:-mb-8">
@@ -35,13 +31,7 @@ export default async function HomePage({ searchParams }: Props) {
           ) : null}
         </div>
 
-        <ViewTabs
-          label="Feed"
-          tabs={[
-            { href: '/#feed', label: 'Work', count: albumCount, active: view === 'artwork' },
-            { href: '/?view=polls#feed', label: 'Polls', count: pollCount, active: view === 'polls' },
-          ]}
-        />
+        <CategoryFilter active={category} />
 
         {!supabaseConfigured() ? (
           <Card>
@@ -50,19 +40,19 @@ export default async function HomePage({ searchParams }: Props) {
               <code>supabase/schema.sql</code>, then reload.
             </CardContent>
           </Card>
+        ) : items.length === 0 && category ? (
+          <Card>
+            <CardContent className="py-12 text-center text-[#3A352F]">
+              No {categoryLabel(category).toLowerCase()} on the plinth yet.
+            </CardContent>
+          </Card>
         ) : items.length === 0 ? (
           <Card>
             <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
-              <p className="text-[#3A352F]">
-                {view === 'polls'
-                  ? 'No open questions yet. Start a poll when you can’t decide between pieces.'
-                  : 'Nothing on the plinth yet. Be the first to show your work.'}
-              </p>
+              <p className="text-[#3A352F]">Nothing on the plinth yet. Be the first to show a piece.</p>
               {userId ? (
                 <Button asChild>
-                  <Link href={view === 'polls' ? '/upload/poll' : '/upload/album'}>
-                    {view === 'polls' ? 'Start a poll' : 'Upload your work'}
-                  </Link>
+                  <Link href="/upload/album">Upload your first piece</Link>
                 </Button>
               ) : (
                 <p className="text-sm text-muted-foreground">Sign up to post the first piece.</p>
@@ -70,28 +60,10 @@ export default async function HomePage({ searchParams }: Props) {
             </CardContent>
           </Card>
         ) : (
-          <div className="grid items-start gap-6 md:grid-cols-2">
-            {items.map((item) => {
-              const ownerId = item.kind === 'album' ? item.album.ownerId : item.poll.ownerId
-              const key = item.kind === 'album' ? item.album.id : item.poll.id
-              return item.kind === 'album' ? (
-                <AlbumFeedCard
-                  key={key}
-                  album={item.album}
-                  canReact={Boolean(userId)}
-                  viewerId={userId}
-                  viewerFollows={followed.has(ownerId)}
-                />
-              ) : (
-                <PollFeedCard
-                  key={key}
-                  poll={item.poll}
-                  canReact={Boolean(userId)}
-                  viewerId={userId}
-                  viewerFollows={followed.has(ownerId)}
-                />
-              )
-            })}
+          <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+            {items.map((item) => (
+              <FeedTile key={item.kind === 'album' ? item.album.id : item.poll.id} item={item} />
+            ))}
           </div>
         )}
       </section>

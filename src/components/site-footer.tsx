@@ -8,7 +8,7 @@ import { PlinthLogo } from '@/components/plinth-logo'
 
 /**
  * Charcoal footer from the branding canvas. On the homepage it opens with the
- * "Your work deserves a plinth." call to action and sits flush under the page.
+ * "Your art deserves a plinth." call to action and sits flush under the page.
  */
 export function SiteFooter() {
   const isHome = usePathname() === '/'
@@ -19,15 +19,15 @@ export function SiteFooter() {
       {isHome ? (
         <div className="container flex max-w-[1152px] flex-wrap items-center justify-between gap-6 pb-10 pt-[72px]">
           <h2 className="max-w-[520px] text-[2.25rem] leading-tight tracking-[-0.02em]">
-            Your work deserves a plinth.
+            Your art deserves a plinth.
           </h2>
           {isSignedIn ? (
             <Button asChild size="lg">
-              <Link href="/upload/album">Upload your work</Link>
+              <Link href="/upload/album">Start your portfolio</Link>
             </Button>
           ) : (
             <SignUpButton mode="modal">
-              <Button size="lg">Upload your work</Button>
+              <Button size="lg">Start your portfolio</Button>
             </SignUpButton>
           )}
         </div>

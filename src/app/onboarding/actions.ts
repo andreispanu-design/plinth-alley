@@ -63,5 +63,6 @@ export async function createProfile(
     return { error: 'Could not create your profile. Try again.' }
   }
 
-  redirect('/studio')
+  // New artists go straight to uploading their first piece.
+  redirect('/upload/album?welcome=1')
 }

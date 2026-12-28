@@ -12,21 +12,21 @@ export function HomeHero({ signedIn }: { signedIn: boolean }) {
           Where emerging artists get seen.
         </h1>
         <p className="mb-8 mt-6 max-w-[520px] text-lg leading-[1.55] text-[#3A352F] sm:text-xl">
-          Upload your work, build a portfolio, and let the community weigh in when you can’t decide
+          Upload your art, build a portfolio, and let the community weigh in when you can’t decide
           between pieces.
         </p>
         <div className="flex flex-wrap items-center gap-3">
           {signedIn ? (
             <Button asChild size="lg">
-              <Link href="/upload/album">Upload your work</Link>
+              <Link href="/upload/album">Share your art</Link>
             </Button>
           ) : (
             <SignUpButton mode="modal">
-              <Button size="lg">Upload your work</Button>
+              <Button size="lg">Share your art</Button>
             </SignUpButton>
           )}
           <Button asChild size="lg" variant="outline">
-            <Link href="#feed">Browse the work</Link>
+            <Link href="#feed">Explore the gallery</Link>
           </Button>
         </div>
       </div>

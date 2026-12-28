@@ -1,8 +1,9 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import Image from 'next/image'
 import { ImageLightbox } from '@/components/image-lightbox'
+import { GalleryViewer } from '@/components/gallery-viewer'
 
 function Chevron({ dir }: { dir: 'left' | 'right' }) {
   return (
@@ -16,7 +17,7 @@ function Chevron({ dir }: { dir: 'left' | 'right' }) {
  * A set of images. One image → a plain framed lightbox. Several → an inline
  * carousel (arrows, dots, a counter) that opens a full-screen gallery on click.
  */
-export function WorkCarousel({ images, alt }: { images: string[]; alt: string }) {
+export function WorkCarousel({ images, alt, artist }: { images: string[]; alt: string; artist?: string }) {
   const [i, setI] = useState(0)
   const [zoomed, setZoomed] = useState(false)
   const n = images.length
@@ -25,22 +26,6 @@ export function WorkCarousel({ images, alt }: { images: string[]; alt: string })
     (delta: number) => setI((prev) => (prev + delta + n) % n),
     [n]
   )
-
-  useEffect(() => {
-    if (!zoomed) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setZoomed(false)
-      else if (e.key === 'ArrowRight') go(1)
-      else if (e.key === 'ArrowLeft') go(-1)
-    }
-    document.addEventListener('keydown', onKey)
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prevOverflow
-    }
-  }, [zoomed, go])
 
   if (n <= 1) {
     return <ImageLightbox src={images[0]} alt={alt} />
@@ -112,62 +97,7 @@ export function WorkCarousel({ images, alt }: { images: string[]; alt: string })
       </div>
 
       {zoomed ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={alt}
-          onClick={() => setZoomed(false)}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-black/90 p-4 backdrop-blur-sm animate-in fade-in duration-200 sm:p-10"
-        >
-          <Image
-            src={images[i]}
-            alt=""
-            aria-hidden
-            fill
-            className="scale-110 object-cover opacity-30 blur-3xl"
-            sizes="100vw"
-          />
-          <button
-            type="button"
-            onClick={() => setZoomed(false)}
-            aria-label="Close"
-            className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 sm:right-5 sm:top-5"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </button>
-
-          <div
-            className="relative flex min-h-0 w-full max-w-6xl flex-1 items-center justify-center"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              aria-label="Previous image"
-              className="absolute left-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
-            >
-              <Chevron dir="left" />
-            </button>
-            <div className="relative h-full w-full">
-              <Image src={images[i]} alt={`${alt} — ${i + 1} of ${n}`} fill className="object-contain" sizes="100vw" />
-            </div>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              aria-label="Next image"
-              className="absolute right-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
-            >
-              <Chevron dir="right" />
-            </button>
-          </div>
-
-          <p className="font-mono text-sm text-white/80">
-            {i + 1} / {n}
-            <span className="text-white/40"> · {alt}</span>
-          </p>
-        </div>
+        <GalleryViewer images={images} alt={alt} artist={artist} index={i} onIndexChange={setI} onClose={() => setZoomed(false)} />
       ) : null}
     </div>
   )

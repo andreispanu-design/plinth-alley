@@ -241,3 +241,38 @@ revoke execute on function increment_album_views(uuid) from public, anon, authen
 revoke execute on function increment_poll_views(uuid) from public, anon, authenticated;
 grant execute on function increment_album_views(uuid) to service_role;
 grant execute on function increment_poll_views(uuid) to service_role;
+
+-- ---------------------------------------------------------------------------
+-- Artwork categories (albums only) — a fixed list, 0–3 per album. Keep this
+-- list in sync with CATEGORIES in src/lib/constants.ts.
+-- ---------------------------------------------------------------------------
+
+alter table albums add column if not exists categories text[] not null default '{}';
+
+alter table albums drop constraint if exists albums_categories_check;
+alter table albums add constraint albums_categories_check check (
+  cardinality(categories) <= 3
+  and categories <@ array['painting','drawing','digital-art','illustration','anime-manga',
+    'animals','portrait','landscape','fantasy','abstract','photography','sculpture',
+    '3d','character-design']::text[]
+);
+
+create index if not exists albums_categories_idx on albums using gin (categories);
+
+-- ---------------------------------------------------------------------------
+-- Artist links + commissions (re-run safe)
+-- ---------------------------------------------------------------------------
+-- links: up to 5 { "label": text, "url": "https://…" } objects, validated
+-- server-side in src/app/studio/profile/actions.ts; the checks below are a backstop.
+alter table profiles add column if not exists links jsonb not null default '[]'::jsonb;
+alter table profiles add column if not exists commissions_open boolean not null default false;
+alter table profiles add column if not exists commissions_url text;
+
+alter table profiles drop constraint if exists profiles_links_check;
+alter table profiles add constraint profiles_links_check check (
+  case when jsonb_typeof(links) = 'array' then jsonb_array_length(links) <= 5 else false end
+);
+alter table profiles drop constraint if exists profiles_commissions_url_check;
+alter table profiles add constraint profiles_commissions_url_check check (
+  commissions_url is null or (commissions_url ~ '^https?://' and length(commissions_url) <= 300)
+);

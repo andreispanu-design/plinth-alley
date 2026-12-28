@@ -33,7 +33,7 @@ export async function Navbar() {
             ) : null}
             {profile ? (
               <Button asChild size="sm" className="hidden md:inline-flex">
-                <Link href="/upload/album">Upload your work</Link>
+                <Link href="/upload/album">Share your art</Link>
               </Button>
             ) : null}
             <UserButton />
@@ -47,7 +47,7 @@ export async function Navbar() {
             <SignUpButton mode="modal">
               <Button size="sm">
                 <span className="sm:hidden">Sign up</span>
-                <span className="hidden sm:inline">Upload your work</span>
+                <span className="hidden sm:inline">Share your art</span>
               </Button>
             </SignUpButton>
           </Show>

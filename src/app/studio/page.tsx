@@ -14,6 +14,7 @@ import { StudioAlbumCard } from '@/components/studio-album-card'
 import { StudioPollCard } from '@/components/studio-poll-card'
 import { NewWorkCard } from '@/components/new-work-card'
 import { FollowButton } from '@/components/follow-button'
+import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Card, CardContent } from '@/components/ui/card'
 import type { Album, Poll } from '@/types'
@@ -93,7 +94,8 @@ export default async function StudioPage({ searchParams }: Props) {
 
   return (
     <div className="mx-auto flex max-w-screen-xl flex-col gap-6">
-      <div>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+       <div>
         <h1 className="text-4xl">Studio</h1>
         <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">
           Everything you post stays private until you publish it to{' '}
@@ -102,6 +104,10 @@ export default async function StudioPage({ searchParams }: Props) {
           </Link>
           .
         </p>
+       </div>
+        <Button asChild variant="outline" size="sm">
+          <Link href="/studio/profile">Edit profile</Link>
+        </Button>
       </div>
 
       <ViewTabs
@@ -119,7 +125,7 @@ export default async function StudioPage({ searchParams }: Props) {
             <p className="max-w-prose text-sm text-muted-foreground">
               {tab === 'polls'
                 ? 'No polls yet — use the tile below to ask the community between two or more pieces.'
-                : 'Nothing here yet — use the tile below to upload your work.'}
+                : 'Nothing here yet — use the tile below to add your first piece.'}
             </p>
           ) : (
             <dl className="flex flex-wrap items-baseline gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">

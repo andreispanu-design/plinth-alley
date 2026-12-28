@@ -3,7 +3,7 @@ import Link from 'next/link'
 /** Prominent "add" tile — same job as the Upload button, sized like a post card. */
 export function NewWorkCard({
   href = '/upload/album',
-  label = 'New work',
+  label = 'New piece',
   hint = 'Upload images · start a poll',
 }: { href?: string; label?: string; hint?: string } = {}) {
   return (

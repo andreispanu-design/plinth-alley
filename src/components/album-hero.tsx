@@ -1,33 +1,34 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { ImageLightbox } from '@/components/image-lightbox'
+import { GalleryTrigger } from '@/components/gallery-trigger'
 import { LockIcon } from '@/components/icons'
 import type { Author } from '@/types'
 
 /** Spotify-style album header — a large, pronounced cover with the title beside it. */
 export function AlbumHero({
   title,
-  cover,
-  imagesCount,
+  images,
   author,
   posted,
   viewsCount,
   isPrivate,
 }: {
   title: string
-  cover: string
-  imagesCount: number
+  images: string[]
   author: Author
   posted: string
   viewsCount: number
   isPrivate: boolean
 }) {
+  const cover = images[0]
+  const imagesCount = images.length
   return (
     <div className="flex flex-col gap-6 sm:flex-row sm:items-end">
-      <ImageLightbox
-        src={cover}
+      <GalleryTrigger
+        images={images}
         alt={title}
+        artist={author.username}
         className="group relative block aspect-square w-full shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-border bg-muted shadow-[0_0_70px_-20px_oklch(0.7_0.15_210_/_0.55)] sm:w-60 md:w-72"
       >
         <Image
@@ -41,7 +42,7 @@ export function AlbumHero({
         <span className="pointer-events-none absolute bottom-2 right-2 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
           Click to enlarge
         </span>
-      </ImageLightbox>
+      </GalleryTrigger>
 
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
