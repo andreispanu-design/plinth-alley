@@ -40,7 +40,7 @@ export function AlbumOwnerControls({
         return
       }
       toast({
-        message: next === 'showcase' ? 'Added to your portfolio' : 'Moved back to the studio',
+        message: next === 'showcase' ? 'On show in your portfolio' : 'Private again — only you can see it',
         tone: 'success',
       })
     })
@@ -72,7 +72,7 @@ export function AlbumOwnerControls({
         className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
       >
         <Switch checked={onShowcase} />
-        {onShowcase ? 'In portfolio' : 'In studio'}
+        Show in portfolio
       </button>
 
       {hasMultipleImages ? (

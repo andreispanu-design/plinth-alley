@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
+import { VisibilityChip } from '@/components/visibility-chip'
 import Image from 'next/image'
 import Link from 'next/link'
 import { setPollVisibility } from '@/app/studio/actions'
@@ -37,7 +38,7 @@ export function StudioPollCard({ poll, username }: { poll: Poll; username: strin
         return
       }
       toast({
-        message: next === 'showcase' ? 'Added to your portfolio' : 'Moved back to the studio',
+        message: next === 'showcase' ? 'On show in your portfolio' : 'Private again — only you can see it',
         tone: 'success',
       })
     })
@@ -57,6 +58,7 @@ export function StudioPollCard({ poll, username }: { poll: Poll; username: strin
             {poll.isClosed ? 'Closed' : 'Open'}
           </span>
         )}
+        <VisibilityChip onShow={onShowcase} className="absolute bottom-2 left-2 shadow-sm" />
       </Link>
 
       <div className="flex flex-col gap-2.5 px-0.5">
@@ -65,7 +67,7 @@ export function StudioPollCard({ poll, username }: { poll: Poll; username: strin
             {poll.question}
           </Link>
           <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
-            {onShowcase ? 'In portfolio' : 'In studio'} · {poll.totalVotes} votes
+            {poll.totalVotes} {poll.totalVotes === 1 ? 'vote' : 'votes'}
           </p>
         </div>
 
@@ -79,7 +81,7 @@ export function StudioPollCard({ poll, username }: { poll: Poll; username: strin
             className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
           >
             <Switch checked={onShowcase} />
-            {onShowcase ? 'In portfolio' : 'In studio'}
+            Show in portfolio
           </button>
           <DeletePollButton pollId={poll.id} />
         </div>

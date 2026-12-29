@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { ProfileLinks } from '@/components/profile-links'
+import { SpaceSwitch } from '@/components/space-switch'
+import { PortfolioIllustration } from '@/components/space-illustrations'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -120,7 +122,11 @@ export default async function ProfilePage({ params, searchParams }: Props) {
 
   return (
     <div className="mx-auto flex max-w-screen-xl flex-col gap-6">
-      <BackButton fallback="/" label="Back" />
+      {isOwnProfile ? (
+        <SpaceSwitch active="portfolio" username={profile.username} />
+      ) : (
+        <BackButton fallback="/" label="Back" />
+      )}
       <header className="relative overflow-hidden rounded-xl border border-border bg-card p-6 sm:p-8">
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
           <Avatar className="h-20 w-20 shrink-0">
@@ -144,9 +150,9 @@ export default async function ProfilePage({ params, searchParams }: Props) {
             <ProfileLinks profile={profile} className="mt-3" />
             <dl className="mt-3.5 flex flex-wrap items-baseline gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
               <div className="flex items-baseline gap-1.5">
-                <dt className="sr-only">Showcase pieces</dt>
+                <dt className="sr-only">Pieces on show</dt>
                 <dd className="text-base text-foreground">{total}</dd>
-                <span>showcase</span>
+                <span>{total === 1 ? 'piece' : 'pieces'}</span>
               </div>
               <div className="flex items-baseline gap-1.5">
                 <dt className="sr-only">Followers</dt>
@@ -194,23 +200,35 @@ export default async function ProfilePage({ params, searchParams }: Props) {
           </CardContent>
         </Card>
       ) : isOwnProfile ? (
-        <p className="-mt-2 text-xs text-muted-foreground">
-          This is your public portfolio. Only pieces you send here from the{' '}
-          <Link href="/studio" className="text-primary underline-offset-2 hover:underline">
-            Studio
-          </Link>{' '}
-          are visible — everything else stays private.
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/5 px-4 py-3">
+          <p className="flex items-center gap-2.5 text-sm text-foreground">
+            <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary ring-4 ring-primary/15" />
+            <span>
+              <span className="font-medium">This is your public portfolio</span>
+              <span className="text-muted-foreground"> — what visitors see. Only pieces you put on show appear here.</span>
+            </span>
+          </p>
+          <Link href="/studio" className="text-sm font-medium text-primary-deep hover:underline">
+            Back to Studio
+          </Link>
+        </div>
       ) : null}
 
       {total === 0 ? (
-        <Card>
-          <CardContent className="py-12 text-center text-sm text-muted-foreground">
+        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border px-6 py-12 text-center">
+          <PortfolioIllustration className="h-28 w-auto" />
+          <p className="font-medium">Nothing on show yet</p>
+          <p className="max-w-md text-sm text-muted-foreground">
             {isOwnProfile
-              ? 'Your portfolio is empty. Publish something from your Studio to see it here.'
-              : `@${profile.username} hasn’t put anything in their portfolio yet.`}
-          </CardContent>
-        </Card>
+              ? 'Pieces you put on show from your Studio appear here, for everyone to see.'
+              : `@${profile.username} hasn’t put anything on show yet. Follow them to see it first.`}
+          </p>
+          {isOwnProfile ? (
+            <Button asChild size="sm">
+              <Link href="/studio">Go to your Studio</Link>
+            </Button>
+          ) : null}
+        </div>
       ) : (
         <div className="flex flex-col gap-6">
           {polls.length > 0 ? (

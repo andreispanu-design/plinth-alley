@@ -26,14 +26,17 @@ export function NavLinks({ username, isAdmin }: { username: string; isAdmin?: bo
 
   return (
     <>
-      <NavLink href="/studio" active={pathname === '/studio' || pathname.startsWith('/studio/')}>
-        Studio
-      </NavLink>
+      {/* One door for the artist's own area; inside, the Studio/Portfolio switch picks the zone. */}
       <NavLink
-        href={portfolioHref}
-        active={pathname === portfolioHref || pathname.startsWith(`${portfolioHref}/`)}
+        href="/studio"
+        active={
+          pathname === '/studio' ||
+          pathname.startsWith('/studio/') ||
+          pathname === portfolioHref ||
+          pathname.startsWith(`${portfolioHref}/`)
+        }
       >
-        Portfolio
+        My space
       </NavLink>
       {isAdmin ? (
         <NavLink href="/admin" active={pathname === '/admin' || pathname.startsWith('/admin/')}>

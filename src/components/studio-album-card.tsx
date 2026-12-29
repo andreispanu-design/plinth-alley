@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
+import { VisibilityChip } from '@/components/visibility-chip'
 import Image from 'next/image'
 import Link from 'next/link'
 import { setAlbumVisibility } from '@/app/studio/actions'
@@ -31,7 +32,7 @@ export function StudioAlbumCard({ album, username }: { album: Album; username: s
         return
       }
       toast({
-        message: next === 'showcase' ? 'Added to your portfolio' : 'Moved back to the studio',
+        message: next === 'showcase' ? 'On show in your portfolio' : 'Private again — only you can see it',
         tone: 'success',
       })
     })
@@ -46,6 +47,7 @@ export function StudioAlbumCard({ album, username }: { album: Album; username: s
         {album.images[0] ? (
           <Image src={album.images[0]} alt={album.title} fill className="object-cover" sizes="360px" />
         ) : null}
+        <VisibilityChip onShow={onShowcase} className="absolute left-2 top-2 shadow-sm" />
         {album.images.length > 1 ? (
           <span className="absolute right-2 top-2 rounded-full bg-background/80 px-2 py-0.5 font-mono text-[10px] text-muted-foreground backdrop-blur">
             {album.images.length}
@@ -58,9 +60,6 @@ export function StudioAlbumCard({ album, username }: { album: Album; username: s
           <Link href={href} className="truncate font-display text-sm font-semibold hover:underline">
             {album.title}
           </Link>
-          <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
-            {onShowcase ? 'In portfolio' : 'In studio'}
-          </p>
         </div>
 
         <div className="flex items-center gap-2">
@@ -73,7 +72,7 @@ export function StudioAlbumCard({ album, username }: { album: Album; username: s
             className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
           >
             <Switch checked={onShowcase} />
-            {onShowcase ? 'In portfolio' : 'In studio'}
+            Show in portfolio
           </button>
           <DeleteAlbumButton albumId={album.id} />
         </div>
