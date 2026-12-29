@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { auth, clerkClient } from '@clerk/nextjs/server'
 import { isAdminUserId } from '@/lib/admin'
@@ -36,12 +37,20 @@ export default async function AdminPage() {
 
   return (
     <div className="mx-auto flex max-w-screen-xl flex-col gap-8">
-      <div>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+       <div>
         <h1 className="text-3xl">Admin</h1>
         <p className="mt-1.5 text-sm text-muted-foreground">
           Suspend or delete an account, or remove any piece of content. Suspending blocks posting,
           voting and reacting, and hides their showcase from the feed and their public portfolio.
         </p>
+       </div>
+        <Link
+          href="/admin/insights"
+          className="inline-flex h-9 items-center rounded-[10px] bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-deep"
+        >
+          Insights
+        </Link>
       </div>
 
       <section className="flex flex-col gap-3">

@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, DM_Sans } from 'next/font/google'
 import { ClerkProvider } from '@clerk/nextjs'
+import { Analytics } from '@vercel/analytics/next'
 import { Navbar } from '@/components/navbar'
 import { SiteFooter } from '@/components/site-footer'
 import { ToastProvider } from '@/components/ui/toast'
@@ -82,6 +83,8 @@ export default function RootLayout({
             </Suspense>
           </ToastProvider>
         </ClerkProvider>
+        {/* Cookieless page-view analytics; only reports on Vercel deployments. */}
+        <Analytics />
       </body>
     </html>
   )
