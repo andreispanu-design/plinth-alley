@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { PlinthIcon } from '@/components/visibility-icons'
 import Link from 'next/link'
 import { ViewTabs } from '@/components/view-tabs'
 import { redirect } from 'next/navigation'
@@ -29,9 +30,6 @@ type Props = { searchParams: Promise<{ tab?: string }> }
 function AlbumSection({ albums, username }: { albums: Album[]; username: string }) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-        Albums · {albums.length}
-      </h2>
       <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {albums.map((album) => (
           <StudioAlbumCard key={album.id} album={album} username={username} />
@@ -45,9 +43,6 @@ function AlbumSection({ albums, username }: { albums: Album[]; username: string 
 function PollSection({ polls, username }: { polls: Poll[]; username: string }) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-        Polls · {polls.length}
-      </h2>
       <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {polls.map((poll) => (
           <StudioPollCard key={poll.id} poll={poll} username={username} />
@@ -119,9 +114,9 @@ export default async function StudioPage({ searchParams }: Props) {
       <ViewTabs
         label="Studio"
         tabs={[
-          { href: '/studio', label: 'Work', count: albums.length, active: tab === 'artwork' },
-          { href: '/studio?tab=polls', label: 'Polls', count: polls.length, active: tab === 'polls' },
-          { href: '/studio?tab=following', label: 'Following', count: following.length, active: tab === 'following' },
+          { href: '/studio', label: 'Work', active: tab === 'artwork' },
+          { href: '/studio?tab=polls', label: 'Polls', active: tab === 'polls' },
+          { href: '/studio?tab=following', label: 'Following', active: tab === 'following' },
         ]}
       />
 
@@ -143,7 +138,7 @@ export default async function StudioPage({ searchParams }: Props) {
                 <dt>{tab === 'polls' ? (count === 1 ? 'poll' : 'polls') : count === 1 ? 'album' : 'albums'}</dt>
               </div>
               <div className="flex items-center gap-1.5">
-                <span aria-hidden className="h-2 w-2 rounded-full bg-primary" />
+                <PlinthIcon size={14} className="text-foreground" />
                 <dd className="font-semibold tabular-nums text-foreground">{onShowCount}</dd>
                 <dt>on show</dt>
               </div>

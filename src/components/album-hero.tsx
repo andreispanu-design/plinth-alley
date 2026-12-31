@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { GalleryTrigger } from '@/components/gallery-trigger'
-import { LockIcon } from '@/components/icons'
+import { PencilIcon } from '@/components/visibility-icons'
 import type { Author } from '@/types'
 
 /** Spotify-style album header — a large, pronounced cover with the title beside it. */
@@ -67,7 +67,7 @@ export function AlbumHero({
           </span>
           {isPrivate ? (
             <span className="flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
-              <LockIcon className="text-[13px]" />
+              <PencilIcon size={13} />
               Private preview
             </span>
           ) : null}

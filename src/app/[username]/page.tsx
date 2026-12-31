@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { PlinthIcon } from '@/components/visibility-icons'
 import { ProfileLinks } from '@/components/profile-links'
 import { SpaceSwitch } from '@/components/space-switch'
 import { PortfolioIllustration } from '@/components/space-illustrations'
@@ -33,9 +34,6 @@ function AlbumsSection({ username, albums }: { username: string; albums: Album[]
   if (albums.length === 0) return null
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-        Albums · {albums.length}
-      </h2>
       <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {albums.map((album) => (
           <article key={album.id} className="flex flex-col gap-2.5">
@@ -57,9 +55,6 @@ function PollsSection({ username, polls }: { username: string; polls: Poll[] }) 
   if (polls.length === 0) return null
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-        Polls · {polls.length}
-      </h2>
       <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {polls.map((poll) => {
           const cover = poll.options[0]?.imageUrl
@@ -202,7 +197,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
       ) : isOwnProfile ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/5 px-4 py-3">
           <p className="flex items-center gap-2.5 text-sm text-foreground">
-            <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary ring-4 ring-primary/15" />
+            <PlinthIcon size={18} className="shrink-0 text-foreground" />
             <span>
               <span className="font-medium">This is your public portfolio</span>
               <span className="text-muted-foreground"> — what visitors see. Only pieces you put on show appear here.</span>
@@ -235,8 +230,8 @@ export default async function ProfilePage({ params, searchParams }: Props) {
             <ViewTabs
               label="Portfolio"
               tabs={[
-                { href: `/${profile.username}`, label: 'Work', count: albums.length, active: view === 'artwork' },
-                { href: `/${profile.username}?view=polls`, label: 'Polls', count: polls.length, active: view === 'polls' },
+                { href: `/${profile.username}`, label: 'Work', active: view === 'artwork' },
+                { href: `/${profile.username}?view=polls`, label: 'Polls', active: view === 'polls' },
               ]}
             />
           ) : null}
