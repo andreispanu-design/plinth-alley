@@ -56,20 +56,20 @@ export function FeedTile({ item }: { item: FeedItem }) {
       ) : null}
 
       {/* Title + artist on a dark fade along the bottom edge, always visible (touch has no hover). */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-5 pb-4 pt-16">
-        <p className="truncate font-display text-xl font-extrabold tracking-[-0.02em] text-white sm:text-2xl">{title}</p>
-        <div className="mt-1.5 flex items-center justify-between gap-3">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-4 pb-3 pt-10">
+        <p className="truncate font-display text-base font-extrabold tracking-[-0.02em] text-white sm:text-lg">{title}</p>
+        <div className="mt-1 flex items-center justify-between gap-3">
           <Link
             href={`/${author.username}`}
-            className="pointer-events-auto relative flex min-w-0 items-center gap-2 text-sm text-white/90 hover:text-white hover:underline"
+            className="pointer-events-auto relative flex min-w-0 items-center gap-1.5 text-xs text-white/90 hover:text-white hover:underline"
           >
-            <Avatar className="h-6 w-6 shrink-0 ring-white/40">
+            <Avatar className="h-5 w-5 shrink-0 ring-white/40">
               <AvatarImage src={author.avatarUrl ?? undefined} alt="" />
-              <AvatarFallback className="text-[9px]">{author.username.slice(0, 2).toUpperCase()}</AvatarFallback>
+              <AvatarFallback className="text-[8px]">{author.username.slice(0, 2).toUpperCase()}</AvatarFallback>
             </Avatar>
             <span className="truncate">@{author.username}</span>
           </Link>
-          {meta ? <span className="shrink-0 text-xs text-white/80">{meta}</span> : null}
+          {meta ? <span className="shrink-0 text-[11px] text-white/80">{meta}</span> : null}
         </div>
       </div>
     </article>

@@ -71,7 +71,8 @@ export function TileCarousel({ images, href, title }: { images: string[]; href: 
         <Chevron dir="right" />
       </button>
 
-      <div aria-hidden className="pointer-events-none absolute right-3 top-3 z-10 flex gap-1.5 rounded-full bg-black/35 px-2 py-1.5">
+      {/* Same visibility as the arrows: always on touch screens, on hover (or keyboard focus) from sm up. */}
+      <div aria-hidden className="pointer-events-none absolute right-3 top-3 z-10 flex gap-1.5 rounded-full bg-black/35 px-2 py-1.5 transition-opacity sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
         {images.map((_, i) => (
           <span key={i} className={`h-1.5 rounded-full transition-all ${i === index ? 'w-4 bg-white' : 'w-1.5 bg-white/60'}`} />
         ))}
