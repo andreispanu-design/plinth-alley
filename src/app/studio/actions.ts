@@ -142,3 +142,36 @@ export async function deletePoll(pollId: string): Promise<Result> {
   if (profile) revalidatePath(`/${profile.username}`)
   return { ok: true }
 }
+
+/** Edit an album's title and description after it's been published. */
+export async function updateAlbumDetails(
+  albumId: string,
+  input: { title: string; description: string }
+): Promise<Result> {
+  const { userId } = await auth()
+  if (!userId) return { ok: false, error: 'Not signed in.' }
+  if (!supabaseConfigured()) return { ok: false, error: 'Database not connected.' }
+
+  const title = String(input?.title ?? '').trim()
+  const description = String(input?.description ?? '').trim()
+  if (title.length < 3 || title.length > 120) {
+    return { ok: false, error: 'Give it a title between 3 and 120 characters.' }
+  }
+  if (description.length > 600) return { ok: false, error: 'Description must be 600 characters or fewer.' }
+
+  const owns = await ownerOnly('albums', albumId, userId)
+  if (!owns.ok) return owns
+
+  const { error } = await supabaseServer()
+    .from('albums')
+    .update({ title, description: description || null })
+    .eq('id', albumId)
+    .eq('user_id', userId)
+  if (error) return { ok: false, error: 'Could not save your changes.' }
+
+  revalidatePath('/')
+  revalidatePath('/studio')
+  const profile = await getProfileByUserId(userId)
+  if (profile) revalidatePath(`/${profile.username}`, 'layout')
+  return { ok: true }
+}

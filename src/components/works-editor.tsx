@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import Image from 'next/image'
 import { MAX_ALBUM_IMAGES } from '@/lib/constants'
+import { useToast } from '@/components/ui/toast'
 
 const ACCEPT = 'image/png,image/jpeg,image/webp'
 const MAX_BYTES = 5 * 1024 * 1024
@@ -10,10 +11,14 @@ const MAX_BYTES = 5 * 1024 * 1024
 /** The same dashed "+" tile as NewWorkCard, sized to sit in the thumbnail grid. */
 function AddWorksTile({
   onAdd,
+  remaining,
   disabled,
   large,
 }: {
-  onAdd: (url: string) => void
+  /** Called once per pick with every URL that uploaded, so a multi-select lands as one change. */
+  onAdd: (urls: string[]) => void
+  /** Free slots left before the album hits MAX_ALBUM_IMAGES. */
+  remaining: number
   disabled?: boolean
   /** Fill the parent's free space (the empty state) instead of a thumbnail-sized tile. */
   large?: boolean
@@ -21,12 +26,16 @@ function AddWorksTile({
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const { toast } = useToast()
 
   async function handleFiles(e: React.ChangeEvent<HTMLInputElement>) {
-    const files = Array.from(e.target.files ?? [])
+    const picked = Array.from(e.target.files ?? [])
     e.target.value = ''
-    if (!files.length) return
+    if (!picked.length) return
     setError(null)
+    const files = picked.slice(0, remaining)
+    const skipped = picked.length - files.length
+    const added: string[] = []
     setUploading(true)
     try {
       for (const file of files) {
@@ -46,12 +55,20 @@ function AddWorksTile({
           setError(data.error ?? 'Upload failed.')
           continue
         }
-        onAdd(data.url)
+        added.push(data.url)
       }
     } catch {
       setError('Upload failed. Check your connection.')
     } finally {
       setUploading(false)
+      if (added.length) onAdd(added)
+      if (skipped > 0) {
+        // A toast, not the inline error: at the cap this tile unmounts and would take the message with it.
+        toast({
+          message: `An album holds up to ${MAX_ALBUM_IMAGES} images, so ${skipped} ${skipped === 1 ? 'file was' : 'files were'} left out.`,
+          tone: 'error',
+        })
+      }
     }
   }
 
@@ -81,6 +98,7 @@ function AddWorksTile({
         </span>
         <span className="text-xs text-muted-foreground">
           PNG, JPG or WEBP · 5MB
+          {remaining < MAX_ALBUM_IMAGES ? ` · ${remaining} left` : ` · up to ${MAX_ALBUM_IMAGES}`}
         </span>
       </button>
       {error ? <p className="text-xs text-led">{error}</p> : null}
@@ -119,7 +137,7 @@ export function WorksEditor({
   if (fillEmpty && images.length === 0) {
     return (
       <div className="flex flex-1 flex-col">
-        <AddWorksTile large onAdd={(url) => onChange([...images, url])} disabled={disabled} />
+        <AddWorksTile large remaining={MAX_ALBUM_IMAGES} onAdd={(urls) => onChange([...images, ...urls])} disabled={disabled} />
       </div>
     )
   }
@@ -175,8 +193,22 @@ export function WorksEditor({
       ))}
 
       {images.length < MAX_ALBUM_IMAGES ? (
-        <AddWorksTile onAdd={(url) => onChange([...images, url])} disabled={disabled} />
-      ) : null}
+        <AddWorksTile
+          remaining={MAX_ALBUM_IMAGES - images.length}
+          onAdd={(urls) => onChange([...images, ...urls].slice(0, MAX_ALBUM_IMAGES))}
+          disabled={disabled}
+        />
+      ) : (
+        <div
+          role="status"
+          className="flex aspect-video flex-col items-center justify-center gap-1.5 rounded-[10px] border-[1.5px] border-dashed border-border bg-muted/50 px-3 text-center"
+        >
+          <span className="text-sm font-medium">That’s the maximum</span>
+          <span className="text-xs text-muted-foreground">
+            An album holds up to {MAX_ALBUM_IMAGES} images. Remove one to add another, or start a new album.
+          </span>
+        </div>
+      )}
     </div>
   )
 }

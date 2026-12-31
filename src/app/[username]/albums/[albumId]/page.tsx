@@ -13,6 +13,7 @@ import {
 import { AlbumHero } from '@/components/album-hero'
 import { AlbumMedia } from '@/components/album-media'
 import { EditAlbumImages } from '@/components/edit-album-images'
+import { EditAlbumDetails } from '@/components/edit-album-details'
 import { ReactionBar } from '@/components/reaction-bar'
 import { BackButton } from '@/components/back-button'
 import { ShareButton } from '@/components/share-button'
@@ -111,6 +112,15 @@ export default async function AlbumPage({ params }: Props) {
               </li>
             ))}
           </ul>
+        ) : null}
+
+        {isOwner ? (
+          <EditAlbumDetails
+            key={`${album.title}|${album.description ?? ''}`}
+            albumId={album.id}
+            initialTitle={album.title}
+            initialDescription={album.description}
+          />
         ) : null}
 
         {album.description ? (

@@ -43,7 +43,10 @@ export function EditAlbumImages({ albumId, initialImages }: { albumId: string; i
       <span className="text-sm font-medium">Images</span>
       <WorksEditor
         images={images}
-        onChange={(next) => persist(next, next.length > images.length ? 'Image added' : 'Order updated')}
+        onChange={(next) => {
+          const added = next.length - images.length
+          persist(next, added > 1 ? `${added} images added` : added === 1 ? 'Image added' : 'Order updated')
+        }}
         onRemove={requestRemove}
         disabled={pending}
       />
