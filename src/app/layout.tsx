@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, DM_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
 import { ClerkProvider } from '@clerk/nextjs'
 import { Analytics } from '@vercel/analytics/next'
 import { Navbar } from '@/components/navbar'
@@ -9,16 +9,18 @@ import { ToastProvider } from '@/components/ui/toast'
 import { ToastFromParams } from '@/components/toast-from-params'
 import './globals.css'
 
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['600', '800'],
+// Self-hosted (variable, latin) so builds never depend on reaching Google Fonts.
+// Files from Fontsource; both fonts are SIL OFL 1.1 — licences sit beside them.
+const display = localFont({
+  src: './fonts/bricolage-grotesque-latin-wght-normal.woff2',
+  weight: '200 800',
   variable: '--font-display',
   display: 'swap',
 })
 
-const body = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const body = localFont({
+  src: './fonts/dm-sans-latin-wght-normal.woff2',
+  weight: '100 1000',
   variable: '--font-body',
   display: 'swap',
 })
